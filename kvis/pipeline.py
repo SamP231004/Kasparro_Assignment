@@ -265,7 +265,9 @@ def get_analysis(db: DB, analysis_id: str, include_results: bool = False) -> dic
         "needs_review": [{"response_id": r["response_id"], "reasons": json.loads(r["review_reasons_json"] or "[]")}
                          for r in review],
         "scores": json.loads(run["scores_json"]) if run["scores_json"] else None,
-        "model_quality_verified": run["llm_mode"] in ("local", "live"),
+        # replay serves outputs recorded from a real local/live model (recording is only allowed in those modes)
+        "model_quality_verified": run["llm_mode"] in ("local", "live")
+        or (run["llm_mode"] == "replay" and run["model_id"] not in (None, "replay:empty")),
     }
     if run["status"] == "partial":
         body["next"] = f"POST /api/analyses/{analysis_id}/continue"

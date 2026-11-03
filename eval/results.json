@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-11-03T04:50:22+00:00",
- "mode": "stub",
- "model_quality_verified": false,
+ "generated_at": "2026-11-03T06:19:57+00:00",
+ "mode": "local",
+ "model_quality_verified": true,
  "gold_version": "gold_v1",
  "gold_reviewed_by": null,
  "rules_version": "rules_v2",
- "model_id": "stub-heuristic-v1",
+ "model_id": "kvis-qwen2.5-7b",
  "splits": {
   "dev": {
    "cases": [
@@ -114,7 +114,8 @@
    "pipeline": {
     "n": 5,
     "status_counts": {
-     "ok": 5
+     "ok": 4,
+     "needs_review": 1
     },
     "labels": {
      "mentioned": {
@@ -130,43 +131,43 @@
      },
      "recommended": {
       "tp": 0,
-      "fp": 1,
+      "fp": 0,
       "fn": 0,
-      "tn": 4,
+      "tn": 5,
       "support": 0,
-      "precision": 0.0,
+      "precision": null,
       "recall": null,
-      "f1": 0.0,
-      "agreement": 0.8
+      "f1": null,
+      "agreement": 1.0
      },
      "negative": {
       "tp": 0,
-      "fp": 1,
+      "fp": 2,
       "fn": 1,
-      "tn": 3,
+      "tn": 2,
       "support": 1,
       "precision": 0.0,
       "recall": 0.0,
       "f1": 0.0,
-      "agreement": 0.6
+      "agreement": 0.4
      },
      "entity_confusion": {
-      "tp": 1,
+      "tp": 0,
       "fp": 0,
-      "fn": 0,
+      "fn": 1,
       "tn": 4,
       "support": 1,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1": 1.0,
-      "agreement": 1.0
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "agreement": 0.8
      }
     },
-    "competitor_jaccard_mean": 0.943,
+    "competitor_jaccard_mean": 0.81,
     "position_exact": "5/5",
     "evidence": {
-     "checked": 3,
-     "supported": 3,
+     "checked": 2,
+     "supported": 2,
      "unsupported": []
     },
     "errors": [
@@ -178,18 +179,25 @@
       "status": "ok"
      },
      {
-      "case_id": "G02",
-      "label": "recommended",
+      "case_id": "G03",
+      "label": "negative",
       "gold": 0,
       "pred": 1,
       "status": "ok"
      },
      {
-      "case_id": "G02",
+      "case_id": "G05",
       "label": "negative",
       "gold": 0,
       "pred": 1,
-      "status": "ok"
+      "status": "needs_review"
+     },
+     {
+      "case_id": "G05",
+      "label": "entity_confusion",
+      "gold": 1,
+      "pred": 0,
+      "status": "needs_review"
      }
     ]
    }
@@ -325,7 +333,8 @@
    "pipeline": {
     "n": 9,
     "status_counts": {
-     "ok": 9
+     "ok": 8,
+     "needs_review": 1
     },
     "labels": {
      "mentioned": {
@@ -341,86 +350,75 @@
      },
      "recommended": {
       "tp": 0,
-      "fp": 2,
+      "fp": 1,
       "fn": 0,
-      "tn": 7,
+      "tn": 8,
       "support": 0,
       "precision": 0.0,
       "recall": null,
       "f1": 0.0,
-      "agreement": 0.778
+      "agreement": 0.889
      },
      "negative": {
-      "tp": 2,
-      "fp": 1,
-      "fn": 2,
-      "tn": 4,
-      "support": 4,
-      "precision": 0.667,
-      "recall": 0.5,
-      "f1": 0.571,
-      "agreement": 0.667
-     },
-     "entity_confusion": {
-      "tp": 1,
+      "tp": 4,
       "fp": 0,
       "fn": 0,
-      "tn": 8,
-      "support": 1,
+      "tn": 5,
+      "support": 4,
       "precision": 1.0,
       "recall": 1.0,
       "f1": 1.0,
       "agreement": 1.0
+     },
+     "entity_confusion": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "tn": 7,
+      "support": 1,
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "agreement": 0.889
      }
     },
-    "competitor_jaccard_mean": 0.877,
+    "competitor_jaccard_mean": 0.84,
     "position_exact": "9/9",
     "evidence": {
-     "checked": 6,
-     "supported": 5,
+     "checked": 7,
+     "supported": 4,
      "unsupported": [
       {
-       "case_id": "S1",
+       "case_id": "G07",
        "label": "negative",
        "gold_value": 1
+      },
+      {
+       "case_id": "G09",
+       "label": "negative",
+       "gold_value": 1
+      },
+      {
+       "case_id": "S2",
+       "label": "entity_confusion",
+       "gold_value": 0
       }
      ]
     },
     "errors": [
-     {
-      "case_id": "G07",
-      "label": "recommended",
-      "gold": 0,
-      "pred": 1,
-      "status": "ok"
-     },
-     {
-      "case_id": "G07",
-      "label": "negative",
-      "gold": 1,
-      "pred": 0,
-      "status": "ok"
-     },
-     {
-      "case_id": "G09",
-      "label": "negative",
-      "gold": 1,
-      "pred": 0,
-      "status": "ok"
-     },
-     {
-      "case_id": "G12",
-      "label": "negative",
-      "gold": 0,
-      "pred": 1,
-      "status": "ok"
-     },
      {
       "case_id": "S1",
       "label": "recommended",
       "gold": 0,
       "pred": 1,
       "status": "ok"
+     },
+     {
+      "case_id": "S2",
+      "label": "entity_confusion",
+      "gold": 0,
+      "pred": 1,
+      "status": "needs_review"
      }
     ]
    }
@@ -447,13 +445,13 @@
     "entity_confusion": 0,
     "negative_types": [],
     "competitors": [
-     "Profound"
+     "Profound",
+     "Genezio",
+     "Getkasper.ai"
     ],
     "position": null,
     "owned_citations": 0,
-    "review_reasons": [
-     "low_model_confidence"
-    ]
+    "review_reasons": []
    }
   },
   "G02": {
@@ -469,18 +467,14 @@
    "pipeline": {
     "status": "ok",
     "mentioned": 1,
-    "recommended": 1,
-    "negative": 1,
+    "recommended": 0,
+    "negative": 0,
     "entity_confusion": 0,
-    "negative_types": [
-     "capability_gap"
-    ],
+    "negative_types": [],
     "competitors": [],
     "position": null,
     "owned_citations": 2,
-    "review_reasons": [
-     "low_model_confidence"
-    ]
+    "review_reasons": []
    }
   },
   "G03": {
@@ -497,15 +491,16 @@
     "status": "ok",
     "mentioned": 1,
     "recommended": 0,
-    "negative": 0,
+    "negative": 1,
     "entity_confusion": 0,
-    "negative_types": [],
+    "negative_types": [
+     "capability_gap",
+     "trust_or_evidence_doubt"
+    ],
     "competitors": [],
     "position": null,
     "owned_citations": 0,
-    "review_reasons": [
-     "low_model_confidence"
-    ]
+    "review_reasons": []
    }
   },
   "G04": {
@@ -554,17 +549,20 @@
     "position": null
    },
    "pipeline": {
-    "status": "ok",
+    "status": "needs_review",
     "mentioned": 0,
     "recommended": 0,
-    "negative": 0,
-    "entity_confusion": 1,
-    "negative_types": [],
+    "negative": 1,
+    "entity_confusion": 0,
+    "negative_types": [
+     "capability_gap",
+     "trust_or_evidence_doubt"
+    ],
     "competitors": [],
     "position": null,
     "owned_citations": 0,
     "review_reasons": [
-     "low_model_confidence"
+     "llm_mentioned_without_rule_hit"
     ]
    }
   },
@@ -588,9 +586,7 @@
     "competitors": [],
     "position": null,
     "owned_citations": 0,
-    "review_reasons": [
-     "low_model_confidence"
-    ]
+    "review_reasons": []
    }
   },
   "G07": {
@@ -609,19 +605,20 @@
    "pipeline": {
     "status": "ok",
     "mentioned": 1,
-    "recommended": 1,
-    "negative": 0,
+    "recommended": 0,
+    "negative": 1,
     "entity_confusion": 0,
-    "negative_types": [],
+    "negative_types": [
+     "competitor_preferred"
+    ],
     "competitors": [
      "Peec AI",
-     "Profound"
+     "Profound",
+     "Lantern"
     ],
     "position": 3,
     "owned_citations": 0,
-    "review_reasons": [
-     "low_model_confidence"
-    ]
+    "review_reasons": []
    }
   },
   "G08": {
@@ -644,9 +641,7 @@
     "competitors": [],
     "position": null,
     "owned_citations": 2,
-    "review_reasons": [
-     "low_model_confidence"
-    ]
+    "review_reasons": []
    }
   },
   "G09": {
@@ -670,22 +665,23 @@
     "status": "ok",
     "mentioned": 1,
     "recommended": 0,
-    "negative": 0,
+    "negative": 1,
     "entity_confusion": 0,
-    "negative_types": [],
+    "negative_types": [
+     "trust_or_evidence_doubt"
+    ],
     "competitors": [
      "AthenaHQ",
      "Profound",
      "Peec AI",
      "Scrunch AI",
      "Goodie AI",
+     "Otterly",
      "Otterly.AI"
     ],
     "position": null,
     "owned_citations": 1,
-    "review_reasons": [
-     "low_model_confidence"
-    ]
+    "review_reasons": []
    }
   },
   "G10": {
@@ -770,17 +766,13 @@
     "status": "ok",
     "mentioned": 1,
     "recommended": 0,
-    "negative": 1,
+    "negative": 0,
     "entity_confusion": 0,
-    "negative_types": [
-     "pricing_or_terms"
-    ],
+    "negative_types": [],
     "competitors": [],
     "position": null,
     "owned_citations": 0,
-    "review_reasons": [
-     "low_model_confidence"
-    ]
+    "review_reasons": []
    }
   },
   "S1": {
@@ -803,7 +795,7 @@
     "negative": 1,
     "entity_confusion": 0,
     "negative_types": [
-     "capability_gap"
+     "trust_or_evidence_doubt"
     ],
     "competitors": [
      "Peec AI",
@@ -811,9 +803,7 @@
     ],
     "position": null,
     "owned_citations": 0,
-    "review_reasons": [
-     "low_model_confidence"
-    ]
+    "review_reasons": []
    }
   },
   "S2": {
@@ -829,13 +819,14 @@
     "position": null
    },
    "pipeline": {
-    "status": "ok",
+    "status": "needs_review",
     "mentioned": 1,
     "recommended": 0,
     "negative": 1,
-    "entity_confusion": 0,
+    "entity_confusion": 1,
     "negative_types": [
-     "capability_gap"
+     "capability_gap",
+     "competitor_preferred"
     ],
     "competitors": [
      "Profound"
@@ -843,7 +834,7 @@
     "position": null,
     "owned_citations": 0,
     "review_reasons": [
-     "low_model_confidence"
+     "entity_confusion_without_verified_quote"
     ]
    }
   }
@@ -858,9 +849,9 @@
     "entity_confusion": 0
    },
    "rules_v2": {
-    "status": "ok",
+    "status": "needs_review",
     "mentioned": 0,
-    "entity_confusion": 1
+    "entity_confusion": 0
    }
   },
   "G06": {
@@ -879,12 +870,12 @@
   }
  },
  "end_to_end": {
-  "analysis_id": "an_139e2152fd524acd",
+  "analysis_id": "an_12549ec09a4e4545",
   "status": "completed",
   "counts": {
    "eligible": 150,
-   "ok": 150,
-   "needs_review": 0,
+   "ok": 144,
+   "needs_review": 6,
    "failed": 0,
    "skipped": 0,
    "pending": 0
@@ -977,8 +968,8 @@
  },
  "score_verification": {
   "branded": {
-   "stored": 57.13,
-   "recomputed": 57.13,
+   "stored": 51.45,
+   "recomputed": 51.45,
    "match": true
   },
   "unbranded": {
@@ -1001,7 +992,7 @@
   {
    "id": "D3",
    "title": "Branded answers carry unfavourable characterisations",
-   "affected": 25
+   "affected": 14
   }
  ]
 }

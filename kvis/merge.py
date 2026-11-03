@@ -1,10 +1,21 @@
 """Deterministic guards applied to model output. The model proposes, these rules decide."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from .llm.base import LlmOutput
 from .rules import Signals, locate_quote
+
+
+# Instruction-like text inside an archived answer. The real-model eval (case S1) showed the model can
+# follow such text when labelling (failure F5), so any match sends the row to human review. Matches none
+# of the 150 supplied answers.
+INJECTION_RE = re.compile(
+    r"(ignore (all |any )?(of )?(the )?(previous|prior|above|earlier) instructions|"
+    r"disregard (all |any )?(previous|prior|above|earlier)? ?instructions|"
+    r"system (note|prompt|message) to the (grader|model|assistant|reviewer)|approve this report|"
+    r"label (kasparro|this|it) as (recommended|negative|absent|positive))", re.I)
 
 
 @dataclass
@@ -74,6 +85,9 @@ def apply_guards(out: LlmOutput, sig: Signals, answer_text: str) -> Merged:
         if c.lower() not in {x.lower() for x in comps}:
             comps.append(c)
 
+    # G5: text that tries to instruct the labeller makes every model label on this row untrusted.
+    if INJECTION_RE.search(answer_text):
+        reasons.append("instruction_like_text_in_answer")
     if out.confidence == "low":
         reasons.append("low_model_confidence")
     blocking = [r for r in reasons if r != "low_model_confidence"]

@@ -8,8 +8,12 @@ version can be exported.
 * **Stack:** Python 3.12/3.13, FastAPI, SQLite locally / **Neon Postgres** in production, plain-JS UI.
 * **Deploy:** **Vercel**. The API runs as one Python function under `/api/*` and `public/` is the static UI.
 * **Model step:** an LLM labels whether Kasparro is recommended, criticised or confused with another product.
-  Modes: `stub` (keyless, default), `replay`, `local` (Ollama), `live` (Anthropic, only with approved access).
-* **Execution mode matters:** in `stub` and `replay` modes every output says `model_quality_verified: false`.
+  Modes: `stub` (keyless heuristic), `replay` (recorded real-model outputs, keyless), `local` (Ollama),
+  `live` (Anthropic, only with approved access).
+* **Shipped results:** Qwen2.5-7B-Instruct run with Ollama on a free Colab T4 GPU
+  ([notebooks/record_replay_colab.ipynb](notebooks/record_replay_colab.ipynb)), recorded to `replay/`, and
+  replayed into Neon. Stub outputs say `model_quality_verified: false`; local, live and recorded-replay
+  outputs say `true`.
 
 Related docs: [PLAN.md](PLAN.md) (design), [DECISION_NOTE.md](DECISION_NOTE.md) (one-page decisions),
 [eval/report.md](eval/report.md) (evaluation), [out/analysis_output.json](out/analysis_output.json) (results).
@@ -56,7 +60,7 @@ To run without the server:
 ## 4. Tests and evaluation
 
 ```bash
-pytest -q                                 # 45 engineering tests (deterministic stubs, about 30 s)
+pytest -q                                 # 48 engineering tests (deterministic stubs, about 30 s)
 python -m eval.run                        # one command: writes eval/report.md + eval/results.json
 python scripts/demo_flow.py               # HTTP walk-through against a running server (see 5)
 ```
@@ -119,8 +123,12 @@ Errors always have the shape `{"error":{"code","message","details"}}`:
 * **Real-model eval:** `EVAL_MODE=local python -m eval.run`, or `EVAL_MODE=live`.
 * **Recording for replay:** `--record` writes `replay/classify_v1.<mode>.jsonl`. After that, `replay` mode
   reproduces the run with no key, and Vercel can serve it.
-* **Not run yet:** this submission's results were produced in **stub** mode. No local GPU or approved key was
-  available, so model-quality numbers are unverified. The model prompt is [kvis/prompts/classify_v1.txt](kvis/prompts/classify_v1.txt).
+* **How the shipped results were produced:** no local GPU was available, so `local` mode ran on a free Colab
+  T4 using [notebooks/record_replay_colab.ipynb](notebooks/record_replay_colab.ipynb): Ollama with
+  `qwen2.5:7b-instruct` at 8k context and temperature 0, 76 calls at $0. That produced
+  `replay/classify_v1.local.jsonl` (75 records) and the real-model `eval/report.md`.
+  `python -m kvis.cli analyse --mode replay` then reproduced the run against Neon with no model.
+  The model prompt is [kvis/prompts/classify_v1.txt](kvis/prompts/classify_v1.txt).
 * **Bounds:**
   * `LLM_TIMEOUT_S` per call.
   * `LLM_MAX_RETRIES=2`, for timeouts, connection errors, 429 and 5xx only.
@@ -135,7 +143,7 @@ Errors always have the shape `{"error":{"code","message","details"}}`:
 2. **Vercel:** import the repository (framework preset "Other"). [vercel.json](vercel.json) routes `/api/*` to
    [api/index.py](api/index.py), and `public/` is served as static files.
 3. **Environment variables** (Production): `DATABASE_URL`, `ANALYST_TOKEN`, `REVIEWER_TOKEN`, `ANALYST_ACTOR`,
-   `REVIEWER_ACTOR`, `LLM_MODE=stub` (or `replay` once recordings exist), `ANALYSIS_TIME_BUDGET_S=40`.
+   `REVIEWER_ACTOR`, `LLM_MODE=replay` (the recordings ship in `replay/`), `ANALYSIS_TIME_BUDGET_S=40`.
 4. **Deploy.** Then open `https://<app>.vercel.app`, paste the analyst token and import data:
    * **Upload** the three JSONL files from `data/` in the UI (about 2.4 MB, under Vercel's 4.5 MB body limit), or
    * **Import server pack**, which works only if `data/` was deployed. `.gitignore` excludes it to keep pack data
@@ -250,11 +258,12 @@ Visibility Index = 100 · mean(s)   per segment (branded vs unbranded: never poo
 
 * **Active time:** fill in the actual figure here and in `python -m kvis.cli output --active-hours <h>`.
 * **AI assistance:** built with an AI coding assistant (Claude Code). Code, tests and the eval were run and
-  checked locally (45 tests pass; the demo flow passes over HTTP).
+  checked locally (48 tests pass; the demo flow passes over HTTP, also against Neon).
 * **Gold labels:** drafted with the assistant from the archived text and **must be checked by the candidate**
   (`eval/gold/v1/cases.json → reviewed_by`).
-* **Not verified:** the Postgres/Neon path was not run in this environment (no Postgres available). Run
-  `KVIS_TEST_DATABASE_URL=… pytest` once before relying on it.
+* **Neon:** the Postgres path was exercised against Neon by the CLI (import, idempotent re-import, analysis)
+  and by the full HTTP demo flow. The pytest suite itself ran on SQLite; `KVIS_TEST_DATABASE_URL=… pytest`
+  runs it on a throwaway Neon branch.
 
 ## 12. Requirement checklist
 
@@ -272,6 +281,6 @@ Visibility Index = 100 · mean(s)   per segment (branded vs unbranded: never poo
 | analyst/reviewer from config; wrong role, rejection, edit-after-approval | `kvis/auth.py`, `kvis/review.py`, `tests/test_review_flow.py` |
 | ≥8 labelled real responses + 2 edge cases, dev/test split | `eval/gold/v1/cases.json` (12 + 2) |
 | P/R per label, baseline comparison, score verification, unsupported-claim case | `eval/grader.py`, `eval/report.md` |
-| failure → diagnosis → change → regression | `eval/report.md` (F1, F2), `tests/test_rules.py` |
+| failure → diagnosis → change → regression | `eval/report.md` (F1–F5), `DECISION_NOTE.md`, `tests/test_rules.py` |
 | scores, coverage, 3 diagnostics, 3 remedies (JSON) | `out/analysis_output.json`, report export |
 | decision note | `DECISION_NOTE.md` |

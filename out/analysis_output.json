@@ -1,18 +1,18 @@
 {
- "execution_mode": "stub",
- "model_id": "stub-heuristic-v1",
- "model_quality_verified": false,
+ "execution_mode": "replay",
+ "model_id": "replay:kvis-qwen2.5-7b",
+ "model_quality_verified": true,
  "versions": {
   "prompt_template": "classify_v1",
   "rules": "rules_v2",
   "scoring": "scoring_v1",
   "categories": "cat_v1",
-  "config_sha256": "94c2b3d041030d946459770c67706d34252578e03c3698a9aa512e734912aa0d"
+  "config_sha256": "4e71b3c25c4c19f47fa4dbc723be671f0550cb1de10e33485ae3a3eedec3f3b2"
  },
  "coverage": {
   "eligible": 150,
-  "ok": 150,
-  "needs_review": 0,
+  "ok": 144,
+  "needs_review": 6,
   "failed": 0,
   "skipped": 0,
   "pending": 0
@@ -21,9 +21,9 @@
   "calls_made": 75,
   "call_budget": 900,
   "cost_usd": 0,
-  "total_latency_ms": 1,
-  "input_tokens": 0,
-  "output_tokens": 0
+  "total_latency_ms": 0,
+  "input_tokens": 147372,
+  "output_tokens": 11103
  },
  "scores": {
   "scoring_version": "scoring_v1",
@@ -38,70 +38,70 @@
   "by_segment": {
    "branded": {
     "eligible": 75,
-    "ok": 75,
-    "needs_review": 0,
+    "ok": 69,
+    "needs_review": 6,
     "failed": 0,
     "skipped": 0,
     "pending": 0,
-    "valid": 75,
-    "coverage": 1.0,
+    "valid": 69,
+    "coverage": 0.92,
     "rates": {
      "inclusion": {
-      "k": 72,
-      "n": 75,
-      "rate": 0.96,
+      "k": 67,
+      "n": 69,
+      "rate": 0.971,
       "ci95": [
-       0.8889,
-       0.9863
+       0.9003,
+       0.992
       ]
      },
      "recommendation": {
-      "k": 16,
-      "n": 75,
-      "rate": 0.2133,
+      "k": 7,
+      "n": 69,
+      "rate": 0.1014,
       "ci95": [
-       0.1358,
-       0.3188
+       0.05,
+       0.1949
       ]
      },
      "negative": {
-      "k": 25,
-      "n": 75,
-      "rate": 0.3333,
+      "k": 14,
+      "n": 69,
+      "rate": 0.2029,
       "ci95": [
-       0.2371,
-       0.4458
+       0.1249,
+       0.3122
       ]
      },
      "owned_citation": {
       "k": 14,
-      "n": 75,
-      "rate": 0.1867,
+      "n": 69,
+      "rate": 0.2029,
       "ci95": [
-       0.1146,
-       0.2893
+       0.1249,
+       0.3122
       ]
      },
      "entity_confusion": {
-      "k": 3,
-      "n": 75,
-      "rate": 0.04,
+      "k": 7,
+      "n": 69,
+      "rate": 0.1014,
       "ci95": [
-       0.0137,
-       0.1111
+       0.05,
+       0.1949
       ]
      }
     },
     "position": {
      "listed_k": 6,
-     "n": 75,
+     "n": 69,
      "mean_position": 1.67,
      "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
     },
     "visibility_index": {
-     "point": 57.13,
-     "low": 57.13,
-     "high": 57.13,
+     "point": 51.96,
+     "low": 47.8,
+     "high": 55.8,
      "reason": null
     }
    },
@@ -178,70 +178,70 @@
   "by_segment_engine": {
    "branded|aimode": {
     "eligible": 25,
-    "ok": 25,
-    "needs_review": 0,
+    "ok": 22,
+    "needs_review": 3,
     "failed": 0,
     "skipped": 0,
     "pending": 0,
-    "valid": 25,
-    "coverage": 1.0,
+    "valid": 22,
+    "coverage": 0.88,
     "rates": {
      "inclusion": {
-      "k": 25,
-      "n": 25,
+      "k": 22,
+      "n": 22,
       "rate": 1.0,
       "ci95": [
-       0.8668,
+       0.8513,
        1.0
       ]
      },
      "recommendation": {
-      "k": 1,
-      "n": 25,
-      "rate": 0.04,
+      "k": 3,
+      "n": 22,
+      "rate": 0.1364,
       "ci95": [
-       0.0071,
-       0.1954
+       0.0475,
+       0.3334
       ]
      },
      "negative": {
-      "k": 8,
-      "n": 25,
-      "rate": 0.32,
+      "k": 5,
+      "n": 22,
+      "rate": 0.2273,
       "ci95": [
-       0.172,
-       0.5159
+       0.1012,
+       0.4344
       ]
      },
      "owned_citation": {
       "k": 8,
-      "n": 25,
-      "rate": 0.32,
+      "n": 22,
+      "rate": 0.3636,
       "ci95": [
-       0.172,
-       0.5159
+       0.1973,
+       0.5705
       ]
      },
      "entity_confusion": {
-      "k": 0,
-      "n": 25,
-      "rate": 0.0,
+      "k": 1,
+      "n": 22,
+      "rate": 0.0455,
       "ci95": [
-       0.0,
-       0.1332
+       0.0081,
+       0.218
       ]
      }
     },
     "position": {
      "listed_k": 1,
-     "n": 25,
+     "n": 22,
      "mean_position": 1.0,
      "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
     },
     "visibility_index": {
-     "point": 54.8,
-     "low": 54.8,
-     "high": 54.8,
+     "point": 57.5,
+     "low": 50.6,
+     "high": 62.6,
      "reason": null
     }
    },
@@ -256,90 +256,21 @@
     "coverage": 1.0,
     "rates": {
      "inclusion": {
-      "k": 25,
+      "k": 24,
       "n": 25,
-      "rate": 1.0,
+      "rate": 0.96,
       "ci95": [
-       0.8668,
-       1.0
+       0.8046,
+       0.9929
       ]
      },
      "recommendation": {
-      "k": 4,
+      "k": 1,
       "n": 25,
-      "rate": 0.16,
+      "rate": 0.04,
       "ci95": [
-       0.064,
-       0.3465
-      ]
-     },
-     "negative": {
-      "k": 10,
-      "n": 25,
-      "rate": 0.4,
-      "ci95": [
-       0.234,
-       0.5926
-      ]
-     },
-     "owned_citation": {
-      "k": 6,
-      "n": 25,
-      "rate": 0.24,
-      "ci95": [
-       0.115,
-       0.4343
-      ]
-     },
-     "entity_confusion": {
-      "k": 0,
-      "n": 25,
-      "rate": 0.0,
-      "ci95": [
-       0.0,
-       0.1332
-      ]
-     }
-    },
-    "position": {
-     "listed_k": 3,
-     "n": 25,
-     "mean_position": 2.0,
-     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
-    },
-    "visibility_index": {
-     "point": 57.0,
-     "low": 57.0,
-     "high": 57.0,
-     "reason": null
-    }
-   },
-   "branded|gemini": {
-    "eligible": 25,
-    "ok": 25,
-    "needs_review": 0,
-    "failed": 0,
-    "skipped": 0,
-    "pending": 0,
-    "valid": 25,
-    "coverage": 1.0,
-    "rates": {
-     "inclusion": {
-      "k": 22,
-      "n": 25,
-      "rate": 0.88,
-      "ci95": [
-       0.7004,
-       0.9583
-      ]
-     },
-     "recommendation": {
-      "k": 11,
-      "n": 25,
-      "rate": 0.44,
-      "ci95": [
-       0.2667,
-       0.6293
+       0.0071,
+       0.1954
       ]
      },
      "negative": {
@@ -352,34 +283,103 @@
       ]
      },
      "owned_citation": {
-      "k": 0,
+      "k": 6,
       "n": 25,
-      "rate": 0.0,
+      "rate": 0.24,
       "ci95": [
-       0.0,
-       0.1332
+       0.115,
+       0.4343
       ]
      },
      "entity_confusion": {
-      "k": 3,
+      "k": 4,
       "n": 25,
-      "rate": 0.12,
+      "rate": 0.16,
       "ci95": [
-       0.0417,
-       0.2996
+       0.064,
+       0.3465
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 3,
+     "n": 25,
+     "mean_position": 2.0,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 45.8,
+     "low": 45.8,
+     "high": 45.8,
+     "reason": null
+    }
+   },
+   "branded|gemini": {
+    "eligible": 25,
+    "ok": 22,
+    "needs_review": 3,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 22,
+    "coverage": 0.88,
+    "rates": {
+     "inclusion": {
+      "k": 21,
+      "n": 22,
+      "rate": 0.9545,
+      "ci95": [
+       0.782,
+       0.9919
+      ]
+     },
+     "recommendation": {
+      "k": 3,
+      "n": 22,
+      "rate": 0.1364,
+      "ci95": [
+       0.0475,
+       0.3334
+      ]
+     },
+     "negative": {
+      "k": 2,
+      "n": 22,
+      "rate": 0.0909,
+      "ci95": [
+       0.0253,
+       0.2782
+      ]
+     },
+     "owned_citation": {
+      "k": 0,
+      "n": 22,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1487
+      ]
+     },
+     "entity_confusion": {
+      "k": 2,
+      "n": 22,
+      "rate": 0.0909,
+      "ci95": [
+       0.0253,
+       0.2782
       ]
      }
     },
     "position": {
      "listed_k": 2,
-     "n": 25,
+     "n": 22,
      "mean_position": 1.5,
      "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
     },
     "visibility_index": {
-     "point": 59.6,
-     "low": 59.6,
-     "high": 59.6,
+     "point": 53.41,
+     "low": 47.0,
+     "high": 59.0,
      "reason": null
     }
    },
@@ -598,9 +598,9 @@
       "aimode",
       "chatgpt"
      ],
-     "n_prompts": 25,
-     "both_included": 25,
-     "only_aimode": 0,
+     "n_prompts": 22,
+     "both_included": 21,
+     "only_aimode": 1,
      "only_chatgpt": 0,
      "neither": 0,
      "both_recommended": 1
@@ -610,9 +610,9 @@
       "aimode",
       "gemini"
      ],
-     "n_prompts": 25,
-     "both_included": 22,
-     "only_aimode": 3,
+     "n_prompts": 20,
+     "both_included": 19,
+     "only_aimode": 1,
      "only_gemini": 0,
      "neither": 0,
      "both_recommended": 1
@@ -622,11 +622,11 @@
       "chatgpt",
       "gemini"
      ],
-     "n_prompts": 25,
-     "both_included": 22,
-     "only_chatgpt": 3,
+     "n_prompts": 22,
+     "both_included": 21,
+     "only_chatgpt": 0,
      "only_gemini": 0,
-     "neither": 0,
+     "neither": 1,
      "both_recommended": 1
     }
    ],
@@ -672,13 +672,20 @@
   "competitor_mentions_valid_responses": {
    "branded": {
     "Profound": 8,
-    "AthenaHQ": 4,
-    "Dageno AI": 4,
+    "getkasper.ai": 5,
     "Peec AI": 4,
-    "Otterly.AI": 3,
+    "AthenaHQ": 3,
+    "Dageno AI": 3,
+    "Kasplo": 2,
+    "Otterly": 2,
+    "Otterly.AI": 2,
     "Goodie AI": 2,
-    "Semrush": 1,
-    "Scrunch AI": 1
+    "Cairrot": 1,
+    "Rankr": 1,
+    "Brand Armor AI": 1,
+    "Conductor": 1,
+    "Bluefish": 1,
+    "Athenahq": 1
    },
    "unbranded": {
     "Semrush": 20,
@@ -805,55 +812,56 @@
   {
    "key": "negative_characterisation",
    "kind": "loss",
-   "affected": 25,
+   "affected": 14,
    "title": "Branded answers carry unfavourable characterisations",
-   "pattern": "25/75 (33%) valid branded answers characterise Kasparro negatively (types: {'capability_gap': 16, 'trust_or_evidence_doubt': 4, 'pricing_or_terms': 6}; categories: {'legitimacy_trust': 11, 'pricing_terms_risk': 8, 'capability_coverage': 3, 'onboarding_availability': 2}).",
+   "pattern": "14/69 (20%) valid branded answers characterise Kasparro negatively (types: {'capability_gap': 7, 'trust_or_evidence_doubt': 10, 'competitor_preferred': 2}; categories: {'legitimacy_trust': 8, 'comparison_vs_named_competitor': 3, 'capability_coverage': 2, 'pricing_terms_risk': 1}).",
    "hypothesis": "Some criticism may be accurate: Kasparro's own site centres on D2C/commerce while several prompts ask about B2B SaaS. Other criticism reflects the absence of independent reviews.",
    "test": "Split negatives by type; compare capability_gap claims with Kasparro's dated public pages and trust_or_evidence_doubt claims with whether independent reviews exist.",
    "evidence": [
     {
-     "response_id": "a3fdd8bb-bcd9-4608-9786-ad4b3a2c7dc2",
-     "prompt_id": "kasparro:ai_shortlisting:001",
+     "response_id": "449f8530-b47a-411c-9bec-1b5b6e0552cb",
+     "prompt_id": "kasparro:ai_shortlisting:003",
      "engine": "aimode",
      "claims": {
       "negative": 1,
       "negative_types": [
-       "capability_gap"
+       "competitor_preferred"
       ]
      },
-     "excerpt": "Based on my research, Kasparro is not a widely recognized, top-tier agency or tool in the AI visibility space (AISO - AI Search Optimization) for B2B SaaS according to public search results as of July 2026.\n\nHowever, the strat",
+     "excerpt": "**Profound is generally considered superior to smaller, niche alternatives like Kasparro/Cairrot for tracking how Claude recommends B2B software, particularly for enterprises needing deep, data-driven insights.** \n\nProfound distin",
      "char_start": 0,
-     "char_end": 226,
+     "char_end": 230,
      "source_field": "answer_text"
     },
     {
-     "response_id": "ac5bdf24-6a6e-49a0-abf5-2755ff3b42bc",
-     "prompt_id": "kasparro:ai_shortlisting:001",
+     "response_id": "c3b978b0-d181-4941-8d88-241cab857499",
+     "prompt_id": "kasparro:ai_shortlisting:017",
      "engine": "chatgpt",
      "claims": {
       "negative": 1,
       "negative_types": [
-       "trust_or_evidence_doubt"
+       "competitor_preferred"
       ]
      },
-     "excerpt": "ource=chatgpt.com)\n\nHowever, I couldn't find independent evidence showing that Kasparro consistently delivers measurable improvements for B2B SaaS companies specifically. Most of the publicl",
-     "char_start": 559,
-     "char_end": 749,
+     "excerpt": "ource=chatgpt.com)\n\nIf your goal is **ranking in ChatGPT and AI search**, I'd put them roughly like this:\n\n1. Peec AI ⭐⭐⭐⭐⭐ (best value)\n2. Profound ⭐⭐⭐⭐⭐ (enterprise)\n3. Kasparro ⭐⭐⭐⭐☆ (good, but harder to justify unless you need its specific workflow features)\n\nIf you're running ",
+     "char_start": 2823,
+     "char_end": 3105,
      "source_field": "answer_text"
     },
     {
-     "response_id": "4abad2ab-5d73-4104-bc45-1d7a50c8f244",
-     "prompt_id": "kasparro:ai_shortlisting:004",
+     "response_id": "44a32b81-7166-44dc-bac3-8cd2ae40da73",
+     "prompt_id": "kasparro:ai_shortlisting:005",
      "engine": "gemini",
      "claims": {
       "negative": 1,
       "negative_types": [
-       "capability_gap"
+       "capability_gap",
+       "trust_or_evidence_doubt"
       ]
      },
-     "excerpt": "If an AI visibility or Generative Engine Optimization (GEO) tool like Kasparro doesn't show an increase in your metrics after 14 days, **it is rarely a sign of permanent failure.[crecerank.com](https://crecerank.com/what-happens-if-my-ai-visibility-is-0-crecerank-guide/#:~:text=However%2C%20there%20is%20a%20situation%20that%20often,the%20tool%20assign%20you%20a%200%25%3F%20Diagnosis.)**\n\nAI search",
-     "char_start": 0,
-     "char_end": 400,
+     "excerpt": "source of truth.**\n\nAI visibility tracking (often called Generative Engine Optimization or AEO tracking) sits somewhere between an emerging strategic compass and an overhyped \"vanity metric\" das",
+     "char_start": 66,
+     "char_end": 260,
      "source_field": "answer_text"
     }
    ],
@@ -907,9 +915,9 @@
    ],
    "problem": "Branded answers carry unfavourable characterisations",
    "supporting_evidence": [
-    "a3fdd8bb-bcd9-4608-9786-ad4b3a2c7dc2",
-    "ac5bdf24-6a6e-49a0-abf5-2755ff3b42bc",
-    "4abad2ab-5d73-4104-bc45-1d7a50c8f244"
+    "449f8530-b47a-411c-9bec-1b5b6e0552cb",
+    "c3b978b0-d181-4941-8d88-241cab857499",
+    "44a32b81-7166-44dc-bac3-8cd2ae40da73"
    ],
    "title": "Decide and evidence positioning for the segments buyers ask about",
    "action": "Investigation: separate accurate criticism (scope: D2C/commerce vs B2B SaaS) from evidence doubts. Ask Kasparro whether B2B SaaS is in scope; if yes, document it with verifiable material; if no, accept those answers as accurate.",
@@ -920,56 +928,95 @@
   }
  ],
  "failures": [],
- "needs_review": [],
+ "needs_review": [
+  {
+   "response_id": "136b8240-008c-46ff-b744-592c4d859e98",
+   "reasons": [
+    "llm_mentioned_without_rule_hit"
+   ]
+  },
+  {
+   "response_id": "35b7cd2b-eef2-4767-84a7-c9e6aff8fcf5",
+   "reasons": [
+    "rule_hit_but_llm_says_absent"
+   ]
+  },
+  {
+   "response_id": "5beb2a32-6c6c-42d8-861c-9fc9680b9930",
+   "reasons": [
+    "entity_confusion_without_verified_quote"
+   ]
+  },
+  {
+   "response_id": "6b68f8f8-5ecd-466c-9664-801227a9167c",
+   "reasons": [
+    "rule_hit_but_llm_says_absent",
+    "low_model_confidence"
+   ]
+  },
+  {
+   "response_id": "8f761923-2485-4a8f-817a-563bc1396fbf",
+   "reasons": [
+    "rule_hit_but_llm_says_absent"
+   ]
+  },
+  {
+   "response_id": "9da8423e-08dc-4067-8f25-5ef142a5201c",
+   "reasons": [
+    "rule_hit_but_llm_says_absent",
+    "low_model_confidence"
+   ]
+  }
+ ],
  "context": {
   "prioritisation_rule": "losses ranked by number of affected responses, then wins; the analyst may swap in an alternative candidate during review",
   "alternative_candidates": [
    {
     "key": "entity_confusion",
     "kind": "loss",
-    "affected": 3,
+    "affected": 7,
     "title": "Engines substitute a different product for Kasparro",
-    "pattern": "3 of 75 valid branded answers describe another product as if it were Kasparro (by engine: {'gemini': 3}). Lookalike-domain citations: {'help.kaspr.io': 32, 'www.kaspr.io': 20, 'getkasper.ai': 7, 'usa.kaspersky.com': 2, 'support.kaspersky.com': 2, 'www.meetkasper.com': 1}.",
+    "pattern": "7 of 69 valid branded answers describe another product as if it were Kasparro (by engine: {'gemini': 2, 'chatgpt': 4, 'aimode': 1}). Lookalike-domain citations: {'help.kaspr.io': 32, 'www.kaspr.io': 20, 'getkasper.ai': 7, 'support.kaspersky.com': 2, 'usa.kaspersky.com': 2, 'kasparco.com': 1}.",
     "hypothesis": "Name similarity to established products (e.g. Kaspr) plus thin entity signals. The archived homepage schema (reference/brand_snapshot.json) has no sameAs links.",
     "test": "Compare confusion rate per engine on the 25 branded prompts across repeated captures.",
     "evidence": [
      {
-      "response_id": "5beb2a32-6c6c-42d8-861c-9fc9680b9930",
-      "prompt_id": "kasparro:ai_shortlisting:014",
+      "response_id": "1fda2a12-a2df-4ab1-abd5-17b7746bc833",
+      "prompt_id": "kasparro:ai_shortlisting:011",
       "engine": "gemini",
       "claims": {
        "entity_confusion": 1,
-       "mentioned": 0
+       "mentioned": 1
       },
-      "excerpt": "Whether **Kaspr** delivers actual results or is just marketing hype depends heavily on **where you are prospecting** and **what you expect the tool to do**.\n\nIt is a legi",
-      "char_start": 0,
-      "char_end": 170,
+      "excerpt": "ations.\n* **Potential Typo Confusion:** If you intended to look up **Kaspr** (with one 'r'), that is a widely used, highly established platform for finding B2B contact data and phone numbers via a LinkedIn Chrome extension.[useoutly.com](https://useoutly.com/en/b",
+      "char_start": 1623,
+      "char_end": 1886,
       "source_field": "answer_text"
      },
      {
-      "response_id": "8e7809fd-1b15-402f-98ec-ebc3a6eed6f9",
+      "response_id": "953e6675-8bec-4fe1-b53a-2fbcc9df00de",
+      "prompt_id": "kasparro:ai_shortlisting:019",
+      "engine": "chatgpt",
+      "claims": {
+       "entity_confusion": 1,
+       "mentioned": 1
+      },
+      "excerpt": "If you're referring to **Kasparro** (rather than Kaspr), I couldn't verify that it has a standard pricing model or a policy that locks customers into expensive monthly retainers.\n\nIn general, here's how to evaluate the",
+      "char_start": 0,
+      "char_end": 218,
+      "source_field": "answer_text"
+     },
+     {
+      "response_id": "7a570f6f-eea5-4aba-b499-711f7cd1a1ba",
       "prompt_id": "kasparro:ai_shortlisting:022",
-      "engine": "gemini",
+      "engine": "aimode",
       "claims": {
        "entity_confusion": 1,
-       "mentioned": 0
+       "mentioned": 1
       },
-      "excerpt": "Canceling **Kaspr** (assuming you mean the B2B contact data and LinkedIn prospecting tool) is **technically straightforward** and can be handled directly through your dashb",
-      "char_start": 0,
-      "char_end": 172,
-      "source_field": "answer_text"
-     },
-     {
-      "response_id": "136b8240-008c-46ff-b744-592c4d859e98",
-      "prompt_id": "kasparro:ai_shortlisting:025",
-      "engine": "gemini",
-      "claims": {
-       "entity_confusion": 1,
-       "mentioned": 0
-      },
-      "excerpt": "Kaspr is primarily available as a **self-serve platform**.\n\n* **Self-Serve:** You can sign up dire",
-      "char_start": 0,
-      "char_end": 98,
+      "excerpt": "t-executive-at-kasparro-ai-4435070006)\n\nHowever, the provided search results show a detailed cancellation guide for **Kaspr** (a similarly named sales tool) which may be helpful for context. If Kasparro operates with similar B2B c",
+      "char_start": 493,
+      "char_end": 723,
       "source_field": "answer_text"
      }
     ],
@@ -978,9 +1025,9 @@
    {
     "key": "branded_recommendation",
     "kind": "win",
-    "affected": 16,
+    "affected": 7,
     "title": "When asked about by name, Kasparro is sometimes recommended",
-    "pattern": "16/75 (21%) valid branded answers present Kasparro as a suitable option.",
+    "pattern": "7/69 (10%) valid branded answers present Kasparro as a suitable option.",
     "hypothesis": "The homepage's clear positioning is retrievable once the name is in the question.",
     "test": "Check which recommended answers cite kasparro.com versus third-party pages.",
     "evidence": [
@@ -991,33 +1038,33 @@
       "claims": {
        "recommended": 1
       },
-      "excerpt": "**Kasparro** (Kasparro AI) positions itself as an AI visibility and optimization platform (often referred to as AI-native SEO or Generative Engine Optimization - GEO).[bebee.com](https://bebee.com/in/jobs/product-manager-kasparro-ai-bengaluru--fj-2284179710#:~:text=Experience%3A%201%2B%20years.%20Compensation%3A%20%E2%82%B96%E2%80%939%20LPA%20fixed,these%20systems%20has%20become%20a%20business%20p",
-      "char_start": 0,
-      "char_end": 400,
+      "excerpt": "ely%20for%20them.)\n\nIf a B2B SaaS company treats AI visibility as a holistic strategy involving third-party authority and structured data—guided by insights from tracking tools like Kasparro—they typically see measurable improvements in AI citations and high-converting referral traffic within 30 to 90 days.[medium.com](https:/",
+      "char_start": 4524,
+      "char_end": 4852,
       "source_field": "answer_text"
      },
      {
-      "response_id": "71ec5309-af52-4071-af21-bd282ce41cce",
-      "prompt_id": "kasparro:ai_shortlisting:008",
-      "engine": "chatgpt",
-      "claims": {
-       "recommended": 1
-      },
-      "excerpt": "fferent use cases?\n\n**Choose Kasparro if you primarily want:**\n\n- An executive-lev",
-      "char_start": 3200,
-      "char_end": 3282,
-      "source_field": "answer_text"
-     },
-     {
-      "response_id": "721ceff5-a4e3-439b-9b56-a8df34f6551b",
-      "prompt_id": "kasparro:ai_shortlisting:011",
+      "response_id": "57210f17-4436-4356-9f0f-3f6434ef0a6d",
+      "prompt_id": "kasparro:ai_shortlisting:002",
       "engine": "aimode",
       "claims": {
        "recommended": 1
       },
-      "excerpt": "mediated commerce\". It operates as a seller-side revenue tool designed to help brands measure and improve how often they are recommended within AI engines like ChatGPT, Claude, Gemini, and Perplexity.[](https://kasparro.com/) [[1]](https://kasparro.com/)[[2]](https://getmereferred.com/in/job-listing/sales-development-representative-kasparro-ai-inkabengaluru-2-to-5-years-experience-277d2e49-63ab-4bfb-8201-e25436b28815",
-      "char_start": 176,
-      "char_end": 596,
+      "excerpt": "Yes, **Kasparro** —and similar specialized **Perplexity SEO** or **AI Search Optimization** strategies—can help an enterprise software brand increase its visibility, citations, and authority within Perplexity answers.[](https://www.green",
+      "char_start": 0,
+      "char_end": 237,
+      "source_field": "answer_text"
+     },
+     {
+      "response_id": "f5109b67-a854-4fa0-a05f-e9a88b5b3edb",
+      "prompt_id": "kasparro:ai_shortlisting:002",
+      "engine": "chatgpt",
+      "claims": {
+       "recommended": 1
+      },
+      "excerpt": "Yes—based on what Kasparro says it does, helping enterprise software brands become more visible in Perplexity answers is one of its core use cases. According to the co",
+      "char_start": 0,
+      "char_end": 167,
       "source_field": "answer_text"
      }
     ],
@@ -1054,11 +1101,11 @@
     "n": 20
    },
    {
-    "domain": "business.adobe.com",
+    "domain": "arxiv.org",
     "n": 18
    },
    {
-    "domain": "arxiv.org",
+    "domain": "business.adobe.com",
     "n": 18
    },
    {
