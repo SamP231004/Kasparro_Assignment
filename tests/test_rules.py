@@ -62,6 +62,27 @@ def test_locate_quote_tolerates_emphasis_and_whitespace():
     assert locate_quote(text, "Kasparro is the best") is None
 
 
+def test_regression_F4_emphasis_inside_token(pack):
+    """Real-model quote from ChatGPT 017 was rejected because the answer has 'search**,'."""
+    text = resp(pack, "chatgpt", 17)["answer_text"]
+    q = ("If your goal is **ranking in ChatGPT and AI search**, I'd put them roughly like this:\n"
+         "1. Peec AI ⭐⭐⭐⭐⭐ (best value)\n2. Profound ⭐⭐⭐⭐⭐ (enterprise)\n"
+         "3. Kasparro ⭐⭐⭐⭐☆ (good, but harder to justify unless you need its specific workflow features)")
+    loc = locate_quote(text, q)
+    assert loc is not None and "Kasparro ⭐⭐⭐⭐☆" in text[loc[0]:loc[1]]
+    assert locate_quote(text, "I'd choose Profound over Kasparro") is None  # still rejects non-quotes
+
+
+def test_regression_F3_overlong_quote_is_trimmed_not_failed():
+    """Real-model run: ChatGPT 007 failed twice with a 400+ char quote (schema violation)."""
+    import json as _json
+    from kvis.llm.classifier import _parse
+    raw = _json.dumps({**{k: v for k, v in _out().model_dump().items()}, "mentioned": True,
+                       "evidence": [{"label": "mentioned", "quote": "Kasparro " + "x" * 600}]})
+    parsed, code, _ = _parse(raw, 8000)
+    assert code is None and len(parsed.evidence[0].quote) == 400
+
+
 def _out(**kw):
     base = dict(mentioned=False, recommended=False, negative=False, negative_types=[], entity_confusion=False,
                 confused_with="", competitors=[], evidence=[], confidence="high")

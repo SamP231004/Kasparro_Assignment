@@ -20,6 +20,7 @@ from .stub import StubAdapter
 # Line endings normalised so replay keys (hash of the exact prompt) match across Windows/Linux checkouts.
 SYSTEM_PROMPT = (PKG / "prompts" / f"{PROMPT_TEMPLATE_VERSION}.txt").read_text(encoding="utf-8").replace("\r\n", "\n")
 BACKOFF_S = (0.0, 1.0, 2.0, 4.0)
+QUOTE_MAX = 400  # matches Evidence.quote max_length
 
 
 class ModeUnavailable(Exception):
@@ -77,6 +78,12 @@ def _parse(text: str, max_chars: int) -> tuple[LlmOutput | None, str | None, str
         data = json.loads(t)
     except json.JSONDecodeError as exc:
         return None, "malformed_output", f"invalid JSON: {exc.msg}"
+    # An over-long evidence quote is trimmed to the schema limit instead of failing the whole answer:
+    # a prefix of a verbatim quote is still verbatim and is still checked against the text (failure F3).
+    if isinstance(data, dict) and isinstance(data.get("evidence"), list):
+        for e in data["evidence"]:
+            if isinstance(e, dict) and isinstance(e.get("quote"), str) and len(e["quote"]) > QUOTE_MAX:
+                e["quote"] = e["quote"][:QUOTE_MAX]
     try:
         return LlmOutput.model_validate(data), None, None
     except ValidationError as exc:

@@ -1,5 +1,6 @@
 """Invalid input and duplicate handling."""
 import copy
+from pathlib import Path
 
 from conftest import ANALYST, finished_analysis, import_pack
 
@@ -83,7 +84,8 @@ def test_unknowns_stay_unknown_and_detail_is_traceable(client, pack):
     assert d["response"]["settings"]["force_web_search"] is None          # null preserved, not false
     assert all(c["publication_date"] is None for c in d["citations"])     # never invented
     assert d["citation_support"].startswith("unverified")
-    assert d["provider_payload_archived"] is True
+    payloads_supplied = (Path(__file__).resolve().parent.parent / "provenance" / "provider_payloads.jsonl").exists()
+    assert d["provider_payload_archived"] is payloads_supplied  # provenance/ is optional in a pack copy
     assert d["result"]["status"] in ("ok", "needs_review")
 
 

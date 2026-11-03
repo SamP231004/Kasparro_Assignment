@@ -250,10 +250,12 @@ def locate_quote(text: str, quote: str) -> tuple[int, int] | None:
     i = text.find(q)
     if i >= 0:
         return i, i + len(q)
-    # tolerate collapsed whitespace and stripped ** / __ emphasis
-    tokens = [re.escape(t) for t in re.split(r"\s+", q.replace("**", "").replace("__", "")) if t]
+    # tolerate collapsed whitespace and markdown emphasis anywhere, including inside a token
+    # ("search**," in the answer vs "search," in the quote; failure F4 in eval/report.md)
+    tokens = [t for t in re.split(r"\s+", q.replace("**", "").replace("__", "")) if t]
     if not tokens:
         return None
-    rx = re.compile(r"[\s*_]*".join(tokens), re.I)
+    tok_rx = ["[*_]*".join(re.escape(ch) for ch in t) for t in tokens]
+    rx = re.compile(r"[\s*_]*".join(tok_rx), re.I)
     m = rx.search(text)
     return (m.start(), m.end()) if m else None

@@ -32,6 +32,8 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--mode", default=None)
     a.add_argument("--dataset", default=None)
     a.add_argument("--record", action="store_true", help="record local/live outputs into replay/")
+    a.add_argument("--response-ids", default=None,
+                   help="comma-separated subset (e.g. re-record one failed response); the rest are skipped")
     o = sub.add_parser("output")
     o.add_argument("--analysis", default=None)
     o.add_argument("--active-hours", type=float, default=None)
@@ -52,7 +54,8 @@ def main(argv: list[str] | None = None) -> int:
             if not ds:
                 print("no dataset; run `python -m kvis.cli import` first", file=sys.stderr)
                 return 1
-            res, _ = start_analysis(db, s, CLI_ACTOR, ds, args.mode, None, None, record_replay=args.record)
+            ids = [x.strip() for x in args.response_ids.split(",") if x.strip()] if args.response_ids else None
+            res, _ = start_analysis(db, s, CLI_ACTOR, ds, args.mode, ids, None, record_replay=args.record)
             while res["status"] == "partial":
                 print(f"  progress: {res['counts']}")
                 res = run_batch(db, s, res["analysis_id"], record_replay=args.record)
