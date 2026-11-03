@@ -17,7 +17,8 @@ from .ollama import OllamaAdapter
 from .replay import ReplayAdapter, append_record
 from .stub import StubAdapter
 
-SYSTEM_PROMPT = (PKG / "prompts" / f"{PROMPT_TEMPLATE_VERSION}.txt").read_text(encoding="utf-8")
+# Line endings normalised so replay keys (hash of the exact prompt) match across Windows/Linux checkouts.
+SYSTEM_PROMPT = (PKG / "prompts" / f"{PROMPT_TEMPLATE_VERSION}.txt").read_text(encoding="utf-8").replace("\r\n", "\n")
 BACKOFF_S = (0.0, 1.0, 2.0, 4.0)
 
 
