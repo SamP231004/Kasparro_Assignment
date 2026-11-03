@@ -143,7 +143,9 @@ Errors always have the shape `{"error":{"code","message","details"}}`:
 2. **Vercel:** import the repository (framework preset "Other"). [vercel.json](vercel.json) routes `/api/*` to
    [api/index.py](api/index.py), and `public/` is served as static files.
 3. **Environment variables** (Production): `DATABASE_URL`, `ANALYST_TOKEN`, `REVIEWER_TOKEN`, `ANALYST_ACTOR`,
-   `REVIEWER_ACTOR`, `LLM_MODE=replay` (the recordings ship in `replay/`), `ANALYSIS_TIME_BUDGET_S=40`.
+   `REVIEWER_ACTOR`, `LLM_MODE=replay` (the recordings ship in `replay/`), `ANALYSIS_TIME_BUDGET_S=40`,
+   plus password login: `ANALYST_USERNAME`, `ANALYST_PASSWORD`, `REVIEWER_USERNAME`, `REVIEWER_PASSWORD`, and
+   `DEMO_LOGIN=true` if the login page should offer one-click demo accounts (for sharing with reviewers).
 4. **Deploy.** Then open `https://<app>.vercel.app`, paste the analyst token and import data:
    * **Upload** the three JSONL files from `data/` in the UI (about 2.4 MB, under Vercel's 4.5 MB body limit), or
    * **Import server pack**, which works only if `data/` was deployed. `.gitignore` excludes it to keep pack data
@@ -221,6 +223,10 @@ Visibility Index = 100 · mean(s)   per segment (branded vs unbranded: never poo
 
 * **Identity:** identity and role come from the bearer token mapped in server config. A `role` or `actor`
   field in a request body is rejected (422).
+* **Login:** `POST /api/auth/login {username, password}` exchanges credentials configured in env for that identity's
+  token; the caller cannot pick a role. With `DEMO_LOGIN=true`, `GET /api/auth/demo` lists the demo credentials
+  so the login page can offer one-click sign-in. That is a demo convenience: anyone with the URL can then sign in,
+  so turn it off (or change the passwords) for anything beyond a reviewer demo.
 * **Who does what:** the analyst imports, analyses, edits and submits. The reviewer approves or rejects
   a *named submitted version* with a required comment, once. A submitter cannot review their own version.
 * **Freezing:** submit stores a SHA-256 of the content and freezes it.

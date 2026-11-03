@@ -40,6 +40,9 @@ class Settings:
     pack_dir: str = str(ROOT)
     # identities: token -> (actor, role). Derived from server config only.
     identities: dict[str, tuple[str, str]] = field(default_factory=dict)
+    # username -> (password, token): password login exchanges credentials for that identity's token
+    accounts: dict[str, tuple[str, str]] = field(default_factory=dict)
+    demo_login: bool = False  # login page may display the demo credentials
     llm_mode: str = "stub"
     ollama_base_url: str = "http://localhost:11434/v1"
     ollama_model: str = "qwen2.5:7b-instruct"
@@ -67,12 +70,19 @@ def load_settings() -> Settings:
     s.sqlite_path = os.environ.get("APP_DB_PATH", default_sqlite)
     s.pack_dir = os.environ.get("PACK_DIR", s.pack_dir)
     ids: dict[str, tuple[str, str]] = {}
+    accounts: dict[str, tuple[str, str]] = {}
     for role in ("analyst", "reviewer"):
         token = os.environ.get(f"{role.upper()}_TOKEN", "").strip()
         actor = os.environ.get(f"{role.upper()}_ACTOR", f"{role}-1").strip()
         if token:
             ids[token] = (actor, role)
+            password = os.environ.get(f"{role.upper()}_PASSWORD", "").strip()
+            username = os.environ.get(f"{role.upper()}_USERNAME", role).strip().lower()
+            if password:
+                accounts[username] = (password, token)
     s.identities = ids
+    s.accounts = accounts
+    s.demo_login = os.environ.get("DEMO_LOGIN", "").strip().lower() in ("1", "true", "yes")
     s.llm_mode = os.environ.get("LLM_MODE", s.llm_mode).strip().lower()
     s.ollama_base_url = os.environ.get("OLLAMA_BASE_URL", s.ollama_base_url)
     s.ollama_model = os.environ.get("OLLAMA_MODEL", s.ollama_model)

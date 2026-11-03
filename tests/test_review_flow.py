@@ -35,6 +35,21 @@ def test_authentication_required(client):
     assert client.get("/health").status_code == 200
 
 
+def test_password_login_maps_to_configured_identity(client, make_client):
+    r = client.post("/auth/login", json={"username": "Reviewer", "password": "r-pass"})
+    assert r.status_code == 200 and r.json()["role"] == "reviewer" and r.json()["token"] == "test-reviewer"
+    assert client.get("/me", headers={"Authorization": f"Bearer {r.json()['token']}"}).json()["role"] == "reviewer"
+    for bad in ({"username": "reviewer", "password": "nope"}, {"username": "ghost", "password": "r-pass"}):
+        r = client.post("/auth/login", json=bad)
+        assert r.status_code == 401 and r.json()["error"]["code"] == "INVALID_CREDENTIALS"
+    # a caller cannot pick its role at login
+    assert client.post("/auth/login", json={"username": "analyst", "password": "a-pass",
+                                            "role": "reviewer"}).status_code == 422
+    assert client.get("/auth/demo").json() == {"enabled": False, "accounts": []}
+    demo = make_client(demo_login=True).get("/auth/demo").json()
+    assert demo["enabled"] and {a["role"] for a in demo["accounts"]} == {"analyst", "reviewer"}
+
+
 def test_wrong_role_denied_and_audited(client, report):
     v = submit(client, report)
     r = decide(client, report, v, "approved", headers=ANALYST)

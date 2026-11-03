@@ -76,7 +76,9 @@ def _connect(settings: Settings) -> DB:
         import psycopg  # imported lazily so SQLite-only installs work
 
         return DB(psycopg.connect(settings.database_url, connect_timeout=10), "postgres")
-    conn = sqlite3.connect(settings.sqlite_path, timeout=30)
+    # FastAPI may open the connection (dependency) and run the endpoint on different worker threads;
+    # each connection still serves exactly one request, so cross-thread use is safe here.
+    conn = sqlite3.connect(settings.sqlite_path, timeout=30, check_same_thread=False)
     conn.execute("PRAGMA foreign_keys = ON")
     return DB(conn, "sqlite")
 

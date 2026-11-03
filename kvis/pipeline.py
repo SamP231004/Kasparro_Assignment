@@ -278,7 +278,7 @@ def get_analysis(db: DB, analysis_id: str, include_results: bool = False) -> dic
         by: dict[str, list] = {}
         for e in ev:
             by.setdefault(e["response_id"], []).append({k: e[k] for k in e if k != "response_id"})
-        keep = ("response_id", "prompt_id", "engine", "model_version", "is_branded", "category", "status",
+        keep = ("response_id", "prompt_id", "prompt_text", "engine", "model_version", "is_branded", "category", "status",
                 "failure_code", "failure_detail", "decided_by", "mentioned", "recommended", "negative",
                 "entity_confusion", "negative_types", "confused_with", "competitors", "kasparro_position",
                 "position_basis", "list_size", "owned_citation_count", "citation_count_occ",

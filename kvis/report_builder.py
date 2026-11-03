@@ -57,6 +57,14 @@ def _ev(r: dict, claims: dict, excerpt: str, s: int | None, e: int | None) -> di
             "claims": claims, "excerpt": excerpt, "char_start": s, "char_end": e, "source_field": "answer_text"}
 
 
+ENGINE_NAMES = {"aimode": "Google AI Mode", "chatgpt": "ChatGPT", "gemini": "Gemini"}
+
+
+def _listing(pairs) -> str:
+    """Readable 'a 3, b 2' text for report prose (never a raw dict repr)."""
+    return ", ".join(f"{ENGINE_NAMES.get(str(k), str(k).replace('_', ' '))} {v}" for k, v in pairs) or "none"
+
+
 def _rate_str(k: int, n: int) -> str:
     return f"{k}/{n}" + (f" ({100 * k / n:.0f}%)" if n else "")
 
@@ -88,8 +96,8 @@ def build_diagnostics(db: DB, analysis_id: str) -> tuple[list[dict], dict]:
             "key": "discovery_gap", "kind": "loss", "affected": loss,
             "title": "Kasparro is missing from unbranded discovery answers",
             "pattern": (f"Kasparro is named in {_rate_str(len(ub_in), len(ub))} valid answers to prompts that do "
-                        f"not name it (by engine: {by_eng}). Most-named alternatives in the same answers: "
-                        f"{dict(comp.most_common(6))}."),
+                        f"not name it (by engine: {_listing(by_eng.items())}). Most-named alternatives in the same answers: "
+                        f"{_listing(comp.most_common(6))}."),
             "hypothesis": ("Answers to category questions draw on third-party comparison content; a brand with "
                            "little independent coverage is less likely to be retrieved. Not established by this data."),
             "test": ("Rank the domains cited by unbranded answers and check whether any page on them mentions "
@@ -120,8 +128,8 @@ def build_diagnostics(db: DB, analysis_id: str) -> tuple[list[dict], dict]:
             "key": "entity_confusion", "kind": "loss", "affected": len(conf),
             "title": "Engines substitute a different product for Kasparro",
             "pattern": (f"{len(conf)} of {len(br)} valid branded answers describe another product as if it were "
-                        f"Kasparro (by engine: {dict(conf_eng)}). Lookalike-domain citations: "
-                        f"{ {d['domain']: d['n'] for d in look_cit[:6]} }."),
+                        f"Kasparro (by engine: {_listing(conf_eng.items())}). Lookalike-domain citations: "
+                        f"{_listing((d['domain'], d['n']) for d in look_cit[:6])}."),
             "hypothesis": ("Name similarity to established products (e.g. Kaspr) plus thin entity signals. The "
                            "archived homepage schema (reference/brand_snapshot.json) has no sameAs links."),
             "test": "Compare confusion rate per engine on the 25 branded prompts across repeated captures.",
@@ -144,7 +152,7 @@ def build_diagnostics(db: DB, analysis_id: str) -> tuple[list[dict], dict]:
             "key": "negative_characterisation", "kind": "loss", "affected": len(neg),
             "title": "Branded answers carry unfavourable characterisations",
             "pattern": (f"{_rate_str(len(neg), len(br))} valid branded answers characterise Kasparro negatively "
-                        f"(types: {dict(types)}; categories: {dict(cats.most_common(4))})."),
+                        f"(types: {_listing(types.most_common())}; categories: {_listing(cats.most_common(4))})."),
             "hypothesis": ("Some criticism may be accurate: Kasparro's own site centres on D2C/commerce while several "
                            "prompts ask about B2B SaaS. Other criticism reflects the absence of independent reviews."),
             "test": ("Split negatives by type; compare capability_gap claims with Kasparro's dated public pages and "
@@ -176,7 +184,7 @@ def build_diagnostics(db: DB, analysis_id: str) -> tuple[list[dict], dict]:
             "affected": len({c["response_id"] for c in ex}),
             "title": "Sources engines cite about Kasparro are job listings, not independent reviews",
             "pattern": (f"Citation occurrences pointing at Kasparro pages by domain: "
-                        f"{ {d['domain']: d['n'] for d in tp} }; {own} are kasparro.com itself. No review, "
+                        f"{_listing((d['domain'], d['n']) for d in tp)}; {own} are kasparro.com itself. No review, "
                         f"comparison or case-study domain appears among them (source support not inspected)."),
             "hypothesis": "Engines fall back to job ads and the homepage because little else about Kasparro is indexed.",
             "test": "Open each cited third-party page (record inspected_at) and classify it; repeat after new coverage.",

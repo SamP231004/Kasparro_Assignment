@@ -26,6 +26,18 @@ def resolve(authorization: str | None, identities: dict[str, tuple[str, str]]) -
     raise ApiError(401, "UNAUTHENTICATED", "Unknown token")
 
 
+def login(username: str, password: str, accounts: dict[str, tuple[str, str]],
+          identities: dict[str, tuple[str, str]]) -> tuple[str, Identity]:
+    """Exchange configured credentials for that identity's token. Same error for unknown user and bad password."""
+    entry = accounts.get(username.strip().lower())
+    ok = entry is not None and hmac.compare_digest(entry[0].encode(), password.encode())
+    if not ok:
+        raise ApiError(401, "INVALID_CREDENTIALS", "Username or password is incorrect")
+    token = entry[1]
+    actor, role = identities[token]
+    return token, Identity(actor, role)
+
+
 def require(identity: Identity, *roles: str) -> None:
     if identity.role not in roles:
         raise ApiError(403, "FORBIDDEN_ROLE",

@@ -42,6 +42,7 @@ def make_client(tmp_path, pack):
         scen.write_text(json.dumps({"by_response_id": scenarios or {}}))
         s = Settings(sqlite_path=str(tmp_path / "test.db"), pack_dir=str(ROOT),
                      identities={"test-analyst": ("analyst-1", "analyst"), "test-reviewer": ("reviewer-1", "reviewer")},
+                     accounts={"analyst": ("a-pass", "test-analyst"), "reviewer": ("r-pass", "test-reviewer")},
                      llm_mode="stub", stub_scenarios_path=str(scen), replay_dir=str(tmp_path / "replay"),
                      llm_timeout_s=1.0)
         for k, v in overrides.items():

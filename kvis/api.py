@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import CATEGORY_VERSION, PROMPT_TEMPLATE_VERSION, RULES_VERSION, SCORING_VERSION
-from .auth import Identity, require, resolve
+from .auth import Identity, login, require, resolve
 from .config import Settings, load_settings
 from .db import DB, check_db, connect, init_db
 from .errors import ApiError
@@ -22,6 +22,11 @@ MAX_BODY_BYTES = 8 * 1024 * 1024
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")  # a caller-supplied "role" or "actor" is rejected, never trusted
+
+
+class LoginIn(Strict):
+    username: str = Field(min_length=1, max_length=100)
+    password: str = Field(min_length=1, max_length=200)
 
 
 class DatasetImport(Strict):
@@ -145,6 +150,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 "replay_records": replay_n, "identities_configured": len(settings.identities),
                 "versions": {"rules": RULES_VERSION, "prompt_template": PROMPT_TEMPLATE_VERSION,
                              "scoring": SCORING_VERSION, "categories": CATEGORY_VERSION}}
+
+    @app.post("/auth/login", tags=["auth"])
+    def auth_login(body: LoginIn, db: DB = Depends(get_db)):
+        try:
+            token, who = login(body.username, body.password, settings.accounts, settings.identities)
+        except ApiError:
+            db.audit(body.username[:100], None, "auth.login", None, "denied:INVALID_CREDENTIALS")
+            db.commit()
+            raise
+        db.audit(who.actor, who.role, "auth.login", None, "ok")
+        db.commit()
+        return {"token": token, "actor": who.actor, "role": who.role}
+
+    @app.get("/auth/demo", tags=["auth"])
+    def auth_demo():
+        """Demo credentials for the login page, only when DEMO_LOGIN=true. Roles still come from the server."""
+        if not settings.demo_login:
+            return {"enabled": False, "accounts": []}
+        by_token = {tok: (user, pw) for user, (pw, tok) in settings.accounts.items()}
+        out = []
+        for tok, (actor, role) in settings.identities.items():
+            if tok in by_token:
+                out.append({"role": role, "actor": actor, "username": by_token[tok][0], "password": by_token[tok][1]})
+        return {"enabled": True, "accounts": sorted(out, key=lambda a: a["role"])}
 
     @app.get("/me", tags=["system"])
     def me(who: Identity = Depends(identity)):

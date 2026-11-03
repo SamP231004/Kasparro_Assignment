@@ -4,148 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kasparro Visibility Review</title>
+  <meta name="description" content="AI-visibility analysis of archived ChatGPT, Gemini and Google AI Mode answers, with human review before export.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c5cab'/%3E%3Cpath d='M9 23V9h3v6l6-6h4l-7 7 7 7h-4l-6-6v6z' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
+  <script>
+    // apply the saved theme before paint (per-viewer convenience only)
+    try { const t = localStorage.getItem("kvis_theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
-<header class="top">
-  <div class="brand">Kasparro Visibility Review <span class="muted">analysis &amp; human review</span></div>
-  <form id="auth" class="auth" autocomplete="off">
-    <input id="token" type="password" placeholder="Bearer token (analyst or reviewer)" aria-label="API token">
-    <button type="submit">Use token</button>
-    <span id="who" class="pill">not signed in</span>
-    <button type="button" id="switchRole" hidden>Switch role</button>
-    <button type="button" id="signOut" class="link">Sign out</button>
-  </form>
-</header>
+  <!-- ============ Login ============ -->
+  <div id="login" class="login" hidden>
+    <section class="login-brand">
+      <div class="brand-mark lg"><span>K</span></div>
+      <h1>Kasparro Visibility Review</h1>
+      <p class="lede">How Kasparro shows up in 150 archived AI answers from ChatGPT, Gemini and Google AI Mode, with
+        evidence for every label and a human review before anything is exported.</p>
+      <ul class="login-points">
+        <li><span class="dot ok"></span>Every label traced to a verbatim quote in the archived answer</li>
+        <li><span class="dot ok"></span>Branded and discovery prompts scored separately, with denominators</li>
+        <li><span class="dot ok"></span>Analyst drafts and submits; reviewer approves; only approved versions export</li>
+      </ul>
+      <p class="login-foot">Snapshot captured 31 Jul 2026 · India · English</p>
+    </section>
 
-<nav class="tabs" role="tablist">
-  <button data-tab="data" class="active">1 · Data</button>
-  <button data-tab="analysis">2 · Analysis</button>
-  <button data-tab="report">3 · Report &amp; review</button>
-  <button data-tab="audit">Audit</button>
-</nav>
+    <section class="login-panel">
+      <div class="login-card">
+        <h2>Sign in</h2>
+        <p class="muted">Use your account, or pick a demo account below.</p>
+        <form id="loginForm" class="stack" autocomplete="on">
+          <label class="field"><span>Username</span>
+            <input id="lgUser" name="username" autocomplete="username" required></label>
+          <label class="field"><span>Password</span>
+            <input id="lgPass" name="password" type="password" autocomplete="current-password" required></label>
+          <p id="lgError" class="form-error" role="alert" hidden></p>
+          <button class="btn primary block" id="lgSubmit" type="submit">Sign in</button>
+        </form>
 
-<main>
-  <div id="signin" class="card banner-signin" hidden>
-    <h2>Sign in to start</h2>
-    <p>Open the <b>analyst</b> or <b>reviewer</b> sign-in link you were given (it signs you in automatically),
-       or paste a token into the box at the top-right. Your role comes only from the token the server recognises.
-       After opening both links in the same tab, use <b>Switch role</b> to move between them.</p>
-    <ol>
-      <li><b>Analyst</b>: import data, run analyses, create and edit reports, submit, export.</li>
-      <li><b>Reviewer</b>: approve or reject a submitted report version with a comment.</li>
-    </ol>
-    <p class="muted">Typical flow: Analysis tab → open the <code>replay</code> analysis → <i>Create report</i> →
-       Report tab → <i>Submit</i> → switch to the reviewer token → <i>Approve</i> → switch back → <i>Export latest</i>.</p>
+        <div id="demoBlock" hidden>
+          <div class="divider"><span>Demo accounts</span></div>
+          <div id="demoAccounts" class="demo-grid"></div>
+        </div>
+
+        <details class="token-login">
+          <summary>Sign in with an access token</summary>
+          <form id="tokenForm" class="row">
+            <input id="tokenInput" type="password" placeholder="Paste token" aria-label="Access token" autocomplete="off">
+            <button class="btn" type="submit">Use token</button>
+          </form>
+        </details>
+      </div>
+      <button class="icon-btn theme-toggle floating" data-action="theme" aria-label="Toggle theme"></button>
+    </section>
   </div>
-  <section id="tab-data" class="tab active">
-    <div class="card">
-      <h2>Health</h2>
-      <pre id="health" class="small">loading…</pre>
-      <p class="muted">API docs: <a href="/api/docs" target="_blank">/api/docs</a></p>
-    </div>
-    <div class="card">
-      <h2>Import dataset <span class="muted">(analyst)</span></h2>
-      <p>Either import the pack stored with the server, or upload the three JSONL files from the pack's <code>data/</code> folder.
-         Re-importing identical content returns the existing dataset (no duplication).</p>
-      <div class="row">
-        <button id="importPack">Import server pack</button>
-      </div>
-      <div class="grid3">
-        <label>prompts.jsonl <input type="file" id="fPrompts" accept=".jsonl"></label>
-        <label>responses.jsonl <input type="file" id="fResponses" accept=".jsonl"></label>
-        <label>citations.jsonl <input type="file" id="fCitations" accept=".jsonl"></label>
-      </div>
-      <button id="importUpload">Upload &amp; import</button>
-      <pre id="importOut" class="small"></pre>
-    </div>
-    <div class="card">
-      <h2>Datasets</h2>
-      <div id="datasets"></div>
-    </div>
-  </section>
 
-  <section id="tab-analysis" class="tab">
-    <div class="card">
-      <h2>Run analysis <span class="muted">(analyst)</span></h2>
-      <div class="row">
-        <label>Dataset <select id="dsSelect"></select></label>
-        <label>Mode <select id="modeSelect">
-          <option value="">server default</option><option>stub</option><option>replay</option>
-          <option>local</option><option>live</option></select></label>
-        <button id="runAnalysis">Run</button>
+  <!-- ============ App shell ============ -->
+  <div id="app" class="shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <div class="brand-mark"><span>K</span></div>
+        <div class="brand-text"><strong>Kasparro</strong><span>Visibility Review</span></div>
       </div>
-      <p class="muted">Runs in time-budgeted batches (serverless-friendly); the page continues until every response has a result.</p>
-      <pre id="runOut" class="small"></pre>
-    </div>
-    <div class="card">
-      <h2>Analyses</h2>
-      <div id="analyses"></div>
-    </div>
-    <div class="card" id="analysisView" hidden>
-      <h2>Analysis <span id="anId" class="mono"></span></h2>
-      <div id="anMeta"></div>
-      <h3>Scores by segment × engine</h3>
-      <div id="anScores" class="scroll"></div>
-      <h3>Per-response results</h3>
-      <div class="row">
-        <label>Filter <select id="resFilter">
-          <option value="">all</option><option value="mentioned">mentioned</option><option value="recommended">recommended</option>
-          <option value="negative">negative</option><option value="entity_confusion">entity confusion</option>
-          <option value="problem">failed / needs_review / skipped</option></select></label>
-        <button id="mkReport">Create report from this analysis</button>
+      <nav class="nav" id="nav">
+        <a href="#/overview" data-view="overview"><i data-icon="home"></i><span>Overview</span></a>
+        <a href="#/responses" data-view="responses"><i data-icon="list"></i><span>Responses</span></a>
+        <a href="#/reports" data-view="reports"><i data-icon="file"></i><span>Reports &amp; review</span></a>
+        <a href="#/data" data-view="data"><i data-icon="database"></i><span>Data</span></a>
+        <a href="#/activity" data-view="activity"><i data-icon="activity"></i><span>Activity</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="nav-link" href="/api/docs" target="_blank" rel="noopener"><i data-icon="code"></i><span>API docs</span></a>
+        <div class="user-card">
+          <div class="avatar" id="avatar">A</div>
+          <div class="user-meta"><strong id="userActor">—</strong><span id="userRole" class="role-badge">—</span></div>
+        </div>
+        <div class="user-actions">
+          <button class="btn sm ghost" id="switchRole" hidden><i data-icon="swap"></i><span>Switch</span></button>
+          <button class="icon-btn" data-action="theme" aria-label="Toggle theme"></button>
+          <button class="icon-btn" id="signOut" aria-label="Sign out" title="Sign out"><i data-icon="logout"></i></button>
+        </div>
       </div>
-      <div id="anResults" class="scroll"></div>
-      <p class="muted">Click a response ID to see its answer, citations, evidence spans, rule signals and model calls.</p>
-      <pre id="anDetail" class="small"></pre>
-    </div>
-  </section>
+    </aside>
 
-  <section id="tab-report" class="tab">
-    <div class="card">
-      <h2>Reports</h2>
-      <div id="reports"></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><i data-icon="menu"></i></button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSub" class="muted"></p>
+        </div>
+        <div class="topbar-ctx" id="topCtx"></div>
+      </header>
+      <main id="view" class="view" tabindex="-1"></main>
     </div>
-    <div class="card" id="reportView" hidden>
-      <h2>Report <span id="rpId" class="mono"></span></h2>
-      <div id="rpVersions"></div>
-      <div class="row">
-        <label>View version <select id="rpVersionSel"></select></label>
-      </div>
-      <div id="rpContent"></div>
+  </div>
 
-      <details class="edit">
-        <summary>Edit (analyst): editing a submitted or approved version creates a new draft</summary>
-        <label>Title <input id="eTitle"></label>
-        <label>Summary <textarea id="eSummary" rows="3"></textarea></label>
-        <label>Notes <textarea id="eNotes" rows="3"></textarea></label>
-        <label>Diagnostics (JSON) <textarea id="eDiag" rows="10" class="mono"></textarea></label>
-        <label>Remedies (JSON) <textarea id="eRem" rows="10" class="mono"></textarea></label>
-        <button id="saveEdit">Save edit</button>
-      </details>
+  <!-- drawer, modal, toasts, tooltip -->
+  <div id="scrim" class="scrim" hidden></div>
+  <aside id="drawer" class="drawer" aria-hidden="true" role="dialog" aria-modal="true"></aside>
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
 
-      <div class="actions">
-        <button id="submitBtn">Submit latest draft (analyst)</button>
-        <span class="sep"></span>
-        <input id="decComment" placeholder="Reviewer comment (required)">
-        <button id="approveBtn" class="ok">Approve shown version</button>
-        <button id="rejectBtn" class="bad">Reject shown version</button>
-        <span class="sep"></span>
-        <button id="exportLatest">Export latest</button>
-        <button id="exportShown">Export shown version</button>
-      </div>
-      <pre id="rpOut" class="small"></pre>
-    </div>
-  </section>
-
-  <section id="tab-audit" class="tab">
-    <div class="card">
-      <h2>Audit log</h2>
-      <button id="loadAudit">Refresh</button>
-      <div id="audit" class="scroll"></div>
-    </div>
-  </section>
-</main>
-<script src="/app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
