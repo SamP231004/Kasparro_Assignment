@@ -1,0 +1,9 @@
+.venv
+.env
+*.db
+eval/out
+tests
+__pycache__
+.pytest_cache
+Assignment.pdf
+Assignment.docx

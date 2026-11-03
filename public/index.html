@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kasparro Visibility Review</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Kasparro Visibility Review <span class="muted">analysis &amp; human review</span></div>
+  <form id="auth" class="auth" autocomplete="off">
+    <input id="token" type="password" placeholder="Bearer token (analyst or reviewer)" aria-label="API token">
+    <button type="submit">Use token</button>
+    <span id="who" class="pill">not signed in</span>
+  </form>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button data-tab="data" class="active">1 · Data</button>
+  <button data-tab="analysis">2 · Analysis</button>
+  <button data-tab="report">3 · Report &amp; review</button>
+  <button data-tab="audit">Audit</button>
+</nav>
+
+<main>
+  <section id="tab-data" class="tab active">
+    <div class="card">
+      <h2>Health</h2>
+      <pre id="health" class="small">loading…</pre>
+      <p class="muted">API docs: <a href="/api/docs" target="_blank">/api/docs</a></p>
+    </div>
+    <div class="card">
+      <h2>Import dataset <span class="muted">(analyst)</span></h2>
+      <p>Either import the pack stored with the server, or upload the three JSONL files from the pack's <code>data/</code> folder.
+         Re-importing identical content returns the existing dataset (no duplication).</p>
+      <div class="row">
+        <button id="importPack">Import server pack</button>
+      </div>
+      <div class="grid3">
+        <label>prompts.jsonl <input type="file" id="fPrompts" accept=".jsonl"></label>
+        <label>responses.jsonl <input type="file" id="fResponses" accept=".jsonl"></label>
+        <label>citations.jsonl <input type="file" id="fCitations" accept=".jsonl"></label>
+      </div>
+      <button id="importUpload">Upload &amp; import</button>
+      <pre id="importOut" class="small"></pre>
+    </div>
+    <div class="card">
+      <h2>Datasets</h2>
+      <div id="datasets"></div>
+    </div>
+  </section>
+
+  <section id="tab-analysis" class="tab">
+    <div class="card">
+      <h2>Run analysis <span class="muted">(analyst)</span></h2>
+      <div class="row">
+        <label>Dataset <select id="dsSelect"></select></label>
+        <label>Mode <select id="modeSelect">
+          <option value="">server default</option><option>stub</option><option>replay</option>
+          <option>local</option><option>live</option></select></label>
+        <button id="runAnalysis">Run</button>
+      </div>
+      <p class="muted">Runs in time-budgeted batches (serverless-friendly); the page continues until every response has a result.</p>
+      <pre id="runOut" class="small"></pre>
+    </div>
+    <div class="card">
+      <h2>Analyses</h2>
+      <div id="analyses"></div>
+    </div>
+    <div class="card" id="analysisView" hidden>
+      <h2>Analysis <span id="anId" class="mono"></span></h2>
+      <div id="anMeta"></div>
+      <h3>Scores by segment × engine</h3>
+      <div id="anScores" class="scroll"></div>
+      <h3>Per-response results</h3>
+      <div class="row">
+        <label>Filter <select id="resFilter">
+          <option value="">all</option><option value="mentioned">mentioned</option><option value="recommended">recommended</option>
+          <option value="negative">negative</option><option value="entity_confusion">entity confusion</option>
+          <option value="problem">failed / needs_review / skipped</option></select></label>
+        <button id="mkReport">Create report from this analysis</button>
+      </div>
+      <div id="anResults" class="scroll"></div>
+      <p class="muted">Click a response ID to see its answer, citations, evidence spans, rule signals and model calls.</p>
+      <pre id="anDetail" class="small"></pre>
+    </div>
+  </section>
+
+  <section id="tab-report" class="tab">
+    <div class="card">
+      <h2>Reports</h2>
+      <div id="reports"></div>
+    </div>
+    <div class="card" id="reportView" hidden>
+      <h2>Report <span id="rpId" class="mono"></span></h2>
+      <div id="rpVersions"></div>
+      <div class="row">
+        <label>View version <select id="rpVersionSel"></select></label>
+      </div>
+      <div id="rpContent"></div>
+
+      <details class="edit">
+        <summary>Edit (analyst): editing a submitted or approved version creates a new draft</summary>
+        <label>Title <input id="eTitle"></label>
+        <label>Summary <textarea id="eSummary" rows="3"></textarea></label>
+        <label>Notes <textarea id="eNotes" rows="3"></textarea></label>
+        <label>Diagnostics (JSON) <textarea id="eDiag" rows="10" class="mono"></textarea></label>
+        <label>Remedies (JSON) <textarea id="eRem" rows="10" class="mono"></textarea></label>
+        <button id="saveEdit">Save edit</button>
+      </details>
+
+      <div class="actions">
+        <button id="submitBtn">Submit latest draft (analyst)</button>
+        <span class="sep"></span>
+        <input id="decComment" placeholder="Reviewer comment (required)">
+        <button id="approveBtn" class="ok">Approve shown version</button>
+        <button id="rejectBtn" class="bad">Reject shown version</button>
+        <span class="sep"></span>
+        <button id="exportLatest">Export latest</button>
+        <button id="exportShown">Export shown version</button>
+      </div>
+      <pre id="rpOut" class="small"></pre>
+    </div>
+  </section>
+
+  <section id="tab-audit" class="tab">
+    <div class="card">
+      <h2>Audit log</h2>
+      <button id="loadAudit">Refresh</button>
+      <div id="audit" class="scroll"></div>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

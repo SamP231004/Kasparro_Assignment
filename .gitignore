@@ -1,0 +1,22 @@
+# secrets & local state
+.env
+*.db
+*.db-journal
+.venv/
+__pycache__/
+.pytest_cache/
+eval/out/
+.vercel/
+
+# The supplied assignment pack is never committed (keeps it out of git history even if the repo
+# is made public later). Copy the extracted pack into the repo root to run tests/import locally.
+data/
+provenance/
+reference/
+schemas/
+fixtures/
+tools/
+Assignment.pdf
+Assignment.docx
+START_HERE.txt
+PACK_MANIFEST.json

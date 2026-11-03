@@ -1,0 +1,4 @@
+{
+  "purpose": "Controlled failure injection for STUB mode only, adapted from fixtures/failure_scenarios.json. Keys are response_ids. Empty in normal runs; tests and the demo write their own copy.",
+  "by_response_id": {}
+}

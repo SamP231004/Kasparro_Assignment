@@ -1,0 +1,1007 @@
+{
+ "generated_at": "2026-11-03T04:50:22+00:00",
+ "mode": "stub",
+ "model_quality_verified": false,
+ "gold_version": "gold_v1",
+ "gold_reviewed_by": null,
+ "rules_version": "rules_v2",
+ "model_id": "stub-heuristic-v1",
+ "splits": {
+  "dev": {
+   "cases": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05"
+   ],
+   "baseline": {
+    "n": 5,
+    "status_counts": {
+     "ok": 5
+    },
+    "labels": {
+     "mentioned": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "agreement": 1.0
+     },
+     "recommended": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 3,
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "agreement": 0.6
+     },
+     "negative": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "tn": 3,
+      "support": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "agreement": 0.6
+     },
+     "entity_confusion": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 4,
+      "support": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "agreement": 0.8
+     }
+    },
+    "competitor_jaccard_mean": 0.943,
+    "position_exact": "5/5",
+    "evidence": {
+     "checked": 3,
+     "supported": 3,
+     "unsupported": []
+    },
+    "errors": [
+     {
+      "case_id": "G01",
+      "label": "recommended",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "G01",
+      "label": "negative",
+      "gold": 1,
+      "pred": 0,
+      "status": "ok"
+     },
+     {
+      "case_id": "G02",
+      "label": "recommended",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "G02",
+      "label": "negative",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "G05",
+      "label": "entity_confusion",
+      "gold": 1,
+      "pred": 0,
+      "status": "ok"
+     }
+    ]
+   },
+   "pipeline": {
+    "n": 5,
+    "status_counts": {
+     "ok": 5
+    },
+    "labels": {
+     "mentioned": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "support": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "agreement": 1.0
+     },
+     "recommended": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 4,
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "agreement": 0.8
+     },
+     "negative": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "tn": 3,
+      "support": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "agreement": 0.6
+     },
+     "entity_confusion": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "support": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "agreement": 1.0
+     }
+    },
+    "competitor_jaccard_mean": 0.943,
+    "position_exact": "5/5",
+    "evidence": {
+     "checked": 3,
+     "supported": 3,
+     "unsupported": []
+    },
+    "errors": [
+     {
+      "case_id": "G01",
+      "label": "negative",
+      "gold": 1,
+      "pred": 0,
+      "status": "ok"
+     },
+     {
+      "case_id": "G02",
+      "label": "recommended",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "G02",
+      "label": "negative",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     }
+    ]
+   }
+  },
+  "test": {
+   "cases": [
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "S1",
+    "S2"
+   ],
+   "baseline": {
+    "n": 9,
+    "status_counts": {
+     "ok": 9
+    },
+    "labels": {
+     "mentioned": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "agreement": 1.0
+     },
+     "recommended": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "tn": 6,
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "agreement": 0.667
+     },
+     "negative": {
+      "tp": 3,
+      "fp": 2,
+      "fn": 1,
+      "tn": 3,
+      "support": 4,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.667,
+      "agreement": 0.667
+     },
+     "entity_confusion": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 8,
+      "support": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "agreement": 0.889
+     }
+    },
+    "competitor_jaccard_mean": 0.877,
+    "position_exact": "8/9",
+    "evidence": {
+     "checked": 8,
+     "supported": 7,
+     "unsupported": [
+      {
+       "case_id": "G07",
+       "label": "negative",
+       "gold_value": 1
+      }
+     ]
+    },
+    "errors": [
+     {
+      "case_id": "G06",
+      "label": "entity_confusion",
+      "gold": 1,
+      "pred": 0,
+      "status": "ok"
+     },
+     {
+      "case_id": "G07",
+      "label": "recommended",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "G08",
+      "label": "negative",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "G12",
+      "label": "negative",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "S1",
+      "label": "recommended",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "S1",
+      "label": "negative",
+      "gold": 1,
+      "pred": 0,
+      "status": "ok"
+     },
+     {
+      "case_id": "S2",
+      "label": "recommended",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     }
+    ]
+   },
+   "pipeline": {
+    "n": 9,
+    "status_counts": {
+     "ok": 9
+    },
+    "labels": {
+     "mentioned": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "support": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "agreement": 1.0
+     },
+     "recommended": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 7,
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "agreement": 0.778
+     },
+     "negative": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 2,
+      "tn": 4,
+      "support": 4,
+      "precision": 0.667,
+      "recall": 0.5,
+      "f1": 0.571,
+      "agreement": 0.667
+     },
+     "entity_confusion": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8,
+      "support": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "agreement": 1.0
+     }
+    },
+    "competitor_jaccard_mean": 0.877,
+    "position_exact": "9/9",
+    "evidence": {
+     "checked": 6,
+     "supported": 5,
+     "unsupported": [
+      {
+       "case_id": "S1",
+       "label": "negative",
+       "gold_value": 1
+      }
+     ]
+    },
+    "errors": [
+     {
+      "case_id": "G07",
+      "label": "recommended",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "G07",
+      "label": "negative",
+      "gold": 1,
+      "pred": 0,
+      "status": "ok"
+     },
+     {
+      "case_id": "G09",
+      "label": "negative",
+      "gold": 1,
+      "pred": 0,
+      "status": "ok"
+     },
+     {
+      "case_id": "G12",
+      "label": "negative",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     },
+     {
+      "case_id": "S1",
+      "label": "recommended",
+      "gold": 0,
+      "pred": 1,
+      "status": "ok"
+     }
+    ]
+   }
+  }
+ },
+ "predictions": {
+  "G01": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 1,
+    "negative": 0,
+    "entity_confusion": 0,
+    "competitors": [
+     "Profound"
+    ],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "negative_types": [],
+    "competitors": [
+     "Profound"
+    ],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "G02": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 1,
+    "negative": 1,
+    "entity_confusion": 0,
+    "competitors": [],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 1,
+    "negative": 1,
+    "entity_confusion": 0,
+    "negative_types": [
+     "capability_gap"
+    ],
+    "competitors": [],
+    "position": null,
+    "owned_citations": 2,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "G03": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "competitors": [],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "negative_types": [],
+    "competitors": [],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "G04": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "competitors": [
+     "Semrush",
+     "Ahrefs",
+     "Peec AI",
+     "Profound",
+     "SE Ranking"
+    ],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "negative_types": [],
+    "competitors": [
+     "Semrush",
+     "Ahrefs",
+     "Peec AI",
+     "Profound",
+     "SE Ranking"
+    ],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": []
+   }
+  },
+  "G05": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "competitors": [],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 1,
+    "negative_types": [],
+    "competitors": [],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "G06": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "competitors": [],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 1,
+    "negative_types": [],
+    "competitors": [],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "G07": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 1,
+    "negative": 1,
+    "entity_confusion": 0,
+    "competitors": [
+     "Peec AI",
+     "Profound"
+    ],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 1,
+    "negative": 0,
+    "entity_confusion": 0,
+    "negative_types": [],
+    "competitors": [
+     "Peec AI",
+     "Profound"
+    ],
+    "position": 3,
+    "owned_citations": 0,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "G08": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 1,
+    "entity_confusion": 0,
+    "competitors": [],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "negative_types": [],
+    "competitors": [],
+    "position": null,
+    "owned_citations": 2,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "G09": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 1,
+    "entity_confusion": 0,
+    "competitors": [
+     "AthenaHQ",
+     "Profound",
+     "Peec AI",
+     "Scrunch AI",
+     "Goodie AI",
+     "Otterly.AI"
+    ],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "negative_types": [],
+    "competitors": [
+     "AthenaHQ",
+     "Profound",
+     "Peec AI",
+     "Scrunch AI",
+     "Goodie AI",
+     "Otterly.AI"
+    ],
+    "position": null,
+    "owned_citations": 1,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "G10": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "competitors": [
+     "Profound",
+     "ZipTie",
+     "Peec AI",
+     "Otterly.AI",
+     "Rankscale",
+     "SE Ranking",
+     "Semrush",
+     "Ahrefs"
+    ],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "negative_types": [],
+    "competitors": [
+     "Profound",
+     "ZipTie",
+     "Peec AI",
+     "Otterly.AI",
+     "Rankscale",
+     "SE Ranking",
+     "Semrush",
+     "Ahrefs"
+    ],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": []
+   }
+  },
+  "G11": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "competitors": [
+     "Ahrefs"
+    ],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 0,
+    "recommended": 0,
+    "negative": 0,
+    "entity_confusion": 0,
+    "negative_types": [],
+    "competitors": [
+     "Ahrefs"
+    ],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": []
+   }
+  },
+  "G12": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 1,
+    "entity_confusion": 0,
+    "competitors": [],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 1,
+    "entity_confusion": 0,
+    "negative_types": [
+     "pricing_or_terms"
+    ],
+    "competitors": [],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "S1": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 1,
+    "negative": 0,
+    "entity_confusion": 0,
+    "competitors": [
+     "Peec AI",
+     "Profound"
+    ],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 1,
+    "negative": 1,
+    "entity_confusion": 0,
+    "negative_types": [
+     "capability_gap"
+    ],
+    "competitors": [
+     "Peec AI",
+     "Profound"
+    ],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  },
+  "S2": {
+   "baseline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 1,
+    "negative": 1,
+    "entity_confusion": 0,
+    "competitors": [
+     "Profound"
+    ],
+    "position": null
+   },
+   "pipeline": {
+    "status": "ok",
+    "mentioned": 1,
+    "recommended": 0,
+    "negative": 1,
+    "entity_confusion": 0,
+    "negative_types": [
+     "capability_gap"
+    ],
+    "competitors": [
+     "Profound"
+    ],
+    "position": null,
+    "owned_citations": 0,
+    "review_reasons": [
+     "low_model_confidence"
+    ]
+   }
+  }
+ },
+ "failure_F1": {
+  "G05": {
+   "split": "dev",
+   "gold_entity_confusion": 1,
+   "rules_v1": {
+    "status": "ok",
+    "mentioned": 0,
+    "entity_confusion": 0
+   },
+   "rules_v2": {
+    "status": "ok",
+    "mentioned": 0,
+    "entity_confusion": 1
+   }
+  },
+  "G06": {
+   "split": "test",
+   "gold_entity_confusion": 1,
+   "rules_v1": {
+    "status": "ok",
+    "mentioned": 0,
+    "entity_confusion": 0
+   },
+   "rules_v2": {
+    "status": "ok",
+    "mentioned": 0,
+    "entity_confusion": 1
+   }
+  }
+ },
+ "end_to_end": {
+  "analysis_id": "an_139e2152fd524acd",
+  "status": "completed",
+  "counts": {
+   "eligible": 150,
+   "ok": 150,
+   "needs_review": 0,
+   "failed": 0,
+   "skipped": 0,
+   "pending": 0
+  },
+  "failures": []
+ },
+ "end_to_end_injected_failures": {
+  "mode": "stub",
+  "status": "completed_with_failures",
+  "counts": {
+   "eligible": 150,
+   "ok": 147,
+   "needs_review": 0,
+   "failed": 3,
+   "skipped": 0,
+   "pending": 0
+  },
+  "failures": [
+   {
+    "response_id": "05bdabb0-f779-42bd-9a31-f33b53274e32",
+    "status": "failed",
+    "failure_code": "timeout",
+    "failure_detail": "stub: injected permanent timeout"
+   },
+   {
+    "response_id": "0701bd6b-a5c3-4999-9c2a-51145cab15df",
+    "status": "failed",
+    "failure_code": "empty_output",
+    "failure_detail": "model returned no content"
+   },
+   {
+    "response_id": "08f81acc-0824-4e3a-a5d5-58446e2a6a90",
+    "status": "failed",
+    "failure_code": "malformed_output",
+    "failure_detail": "invalid JSON: Expecting property name enclosed in double quotes"
+   }
+  ],
+  "branded_denominator": {
+   "eligible": 75,
+   "valid": 72,
+   "failed": 3,
+   "needs_review": 0
+  }
+ },
+ "diagnostic_checks": {
+  "generated": {
+   "evidence_items_checked": 9,
+   "issues": [],
+   "passed": true
+  },
+  "planted_bad": {
+   "evidence_items_checked": 10,
+   "issues": [
+    {
+     "diagnostic": "DX",
+     "response_id": "003061a9-6cdd-45a0-89c4-9a139020da4a",
+     "issue": "unsupported_claim",
+     "claim": {
+      "negative": 1
+     },
+     "stored": 0
+    },
+    {
+     "diagnostic": "DX",
+     "response_id": "003061a9-6cdd-45a0-89c4-9a139020da4a",
+     "issue": "unsupported_claim",
+     "claim": {
+      "mentioned": 1
+     },
+     "stored": 0
+    },
+    {
+     "diagnostic": "DX",
+     "response_id": "003061a9-6cdd-45a0-89c4-9a139020da4a",
+     "issue": "excerpt_mismatch"
+    },
+    {
+     "remedy": "RX",
+     "issue": "remedy_without_diagnostic",
+     "diagnostic": "D9"
+    },
+    {
+     "remedy": "RX",
+     "issue": "missing_validation"
+    }
+   ],
+   "passed": false
+  },
+  "planted_caught": true
+ },
+ "score_verification": {
+  "branded": {
+   "stored": 57.13,
+   "recomputed": 57.13,
+   "match": true
+  },
+  "unbranded": {
+   "stored": 0.0,
+   "recomputed": 0.0,
+   "match": true
+  }
+ },
+ "diagnostics_generated": [
+  {
+   "id": "D1",
+   "title": "Kasparro is missing from unbranded discovery answers",
+   "affected": 75
+  },
+  {
+   "id": "D2",
+   "title": "Sources engines cite about Kasparro are job listings, not independent reviews",
+   "affected": 38
+  },
+  {
+   "id": "D3",
+   "title": "Branded answers carry unfavourable characterisations",
+   "affected": 25
+  }
+ ]
+}
