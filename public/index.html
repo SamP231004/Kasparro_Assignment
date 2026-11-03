@@ -13,6 +13,8 @@
     <input id="token" type="password" placeholder="Bearer token (analyst or reviewer)" aria-label="API token">
     <button type="submit">Use token</button>
     <span id="who" class="pill">not signed in</span>
+    <button type="button" id="switchRole" hidden>Switch role</button>
+    <button type="button" id="signOut" class="link">Sign out</button>
   </form>
 </header>
 
@@ -26,8 +28,9 @@
 <main>
   <div id="signin" class="card banner-signin" hidden>
     <h2>Sign in to start</h2>
-    <p>Paste a token into the box at the top-right and click <b>Use token</b>. Tokens are set by the server
-       (<code>ANALYST_TOKEN</code> / <code>REVIEWER_TOKEN</code>); your role comes only from the token.</p>
+    <p>Open the <b>analyst</b> or <b>reviewer</b> sign-in link you were given (it signs you in automatically),
+       or paste a token into the box at the top-right. Your role comes only from the token the server recognises.
+       After opening both links in the same tab, use <b>Switch role</b> to move between them.</p>
     <ol>
       <li><b>Analyst</b>: import data, run analyses, create and edit reports, submit, export.</li>
       <li><b>Reviewer</b>: approve or reject a submitted report version with a comment.</li>

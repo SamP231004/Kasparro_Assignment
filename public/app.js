@@ -3,6 +3,24 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let TOKEN = "";
 try { TOKEN = sessionStorage.getItem("kvis_token") || ""; } catch { /* storage may be blocked */ }
+// Sign-in links: https://<site>/#analyst=<t>&reviewer=<t> (or #token=<t>). The fragment is never sent to the
+// server or logged; it is read once, kept for this tab only, and removed from the address bar. The labels in
+// the link are only for the Switch button: the role shown and enforced always comes from the server (/me).
+const ROLE_TOKENS = {};
+try { Object.assign(ROLE_TOKENS, JSON.parse(sessionStorage.getItem("kvis_tokens") || "{}")); } catch { /* ignore */ }
+function readLinkTokens() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (!p.has("token") && !p.has("analyst") && !p.has("reviewer")) return false;
+  for (const role of ["analyst", "reviewer"]) if (p.get(role)) ROLE_TOKENS[role] = p.get(role);
+  TOKEN = p.get("token") || p.get("analyst") || p.get("reviewer");
+  try { sessionStorage.setItem("kvis_token", TOKEN); sessionStorage.setItem("kvis_tokens", JSON.stringify(ROLE_TOKENS)); } catch { /* ignore */ }
+  history.replaceState(null, "", location.pathname + location.search);
+  return true;
+}
+readLinkTokens();
+window.addEventListener("hashchange", async () => {
+  if (readLinkTokens()) { await whoami(); refreshAll(); loadAnalyses(); loadReports(); }
+});
 let currentAnalysis = null, currentReport = null, shownVersion = null;
 
 async function api(path, opts = {}) {
@@ -25,7 +43,6 @@ document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("cli
   if (b.dataset.tab === "report") loadReports();
   if (b.dataset.tab === "audit") loadAudit();
 }));
-$("token").value = TOKEN;
 $("auth").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   TOKEN = $("token").value.trim();
@@ -33,9 +50,36 @@ $("auth").addEventListener("submit", async (ev) => {
   await whoami(); refreshAll(); loadAnalyses(); loadReports();
 });
 async function whoami() {
-  try { const me = await api("/me"); $("who").textContent = `${me.actor} · ${me.role}`; $("signin").hidden = true; return true; }
-  catch { $("who").textContent = TOKEN ? "invalid token" : "not signed in"; $("signin").hidden = false; return false; }
+  try {
+    const me = await api("/me");
+    $("who").textContent = `${me.actor} · ${me.role}`;
+    $("signin").hidden = true;
+    $("token").value = "";
+    ROLE_TOKENS[me.role] = TOKEN;
+    try { sessionStorage.setItem("kvis_tokens", JSON.stringify(ROLE_TOKENS)); } catch { /* ignore */ }
+    const other = me.role === "analyst" ? "reviewer" : "analyst";
+    $("switchRole").hidden = !ROLE_TOKENS[other];
+    $("switchRole").textContent = `Switch to ${other}`;
+    $("switchRole").dataset.role = other;
+    return true;
+  } catch {
+    $("who").textContent = TOKEN ? "invalid token" : "not signed in";
+    $("signin").hidden = false;
+    $("switchRole").hidden = true;
+    return false;
+  }
 }
+$("switchRole").onclick = async () => {
+  TOKEN = ROLE_TOKENS[$("switchRole").dataset.role];
+  try { sessionStorage.setItem("kvis_token", TOKEN); } catch { /* ignore */ }
+  await whoami(); refreshAll(); loadAnalyses(); loadReports();
+  if (currentReport) openReport(currentReport.report_id, shownVersion);
+};
+$("signOut").onclick = () => {
+  TOKEN = ""; for (const k of Object.keys(ROLE_TOKENS)) delete ROLE_TOKENS[k];
+  try { sessionStorage.removeItem("kvis_token"); sessionStorage.removeItem("kvis_tokens"); } catch { /* ignore */ }
+  location.reload();
+};
 
 // ---------- data
 async function loadHealth() { try { show("health", await api("/health")); } catch (e) { showErr("health", e); } }
