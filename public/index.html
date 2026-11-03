@@ -26,6 +26,7 @@
         <li><span class="dot ok"></span>Analyst drafts and submits; reviewer approves; only approved versions export</li>
       </ul>
       <p class="login-foot">Snapshot captured 31 Jul 2026 · India · English</p>
+      <div class="credit on-dark" data-credit></div>
     </section>
 
     <section class="login-panel">
@@ -73,16 +74,17 @@
         <a href="#/activity" data-view="activity"><i data-icon="activity"></i><span>Activity</span></a>
       </nav>
       <div class="sidebar-foot">
-        <a class="nav-link" href="/api/docs" target="_blank" rel="noopener"><i data-icon="code"></i><span>API docs</span></a>
-        <div class="user-card">
-          <div class="avatar" id="avatar">A</div>
-          <div class="user-meta"><strong id="userActor">—</strong><span id="userRole" class="role-badge">—</span></div>
+        <a class="nav-link" href="/docs.html" target="_blank" rel="opener"><i data-icon="code"></i><span>API reference</span><i data-icon="external" class="ext"></i></a>
+        <div class="account">
+          <div class="account-main">
+            <div class="avatar" id="avatar">A</div>
+            <div class="user-meta"><strong id="userActor">—</strong><span id="userRole" class="role-badge">—</span></div>
+            <button class="icon-btn" data-action="theme" aria-label="Toggle theme"></button>
+            <button class="icon-btn" id="signOut" aria-label="Sign out" title="Sign out"><i data-icon="logout"></i></button>
+          </div>
+          <button class="account-switch" id="switchRole" hidden><i data-icon="swap"></i><span>Switch role</span></button>
         </div>
-        <div class="user-actions">
-          <button class="btn sm ghost" id="switchRole" hidden><i data-icon="swap"></i><span>Switch</span></button>
-          <button class="icon-btn" data-action="theme" aria-label="Toggle theme"></button>
-          <button class="icon-btn" id="signOut" aria-label="Sign out" title="Sign out"><i data-icon="logout"></i></button>
-        </div>
+        <div class="credit" data-credit></div>
       </div>
     </aside>
 

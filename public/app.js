@@ -40,7 +40,25 @@ const P = {
   link: '<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   back: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+  external: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
 };
+
+// ---------------------------------------------------------------- author credit (sidebar, login, API reference)
+const AUTHOR = { name: "Samarth Patel", portfolio: "https://samp231004.github.io/Portfolio/",
+  github: "https://github.com/SamP231004", linkedin: "https://www.linkedin.com/in/samp231004/" };
+function paintCredits() {
+  $$("[data-credit]").forEach((el) => {
+    el.innerHTML = `<span>Built by <a href="${AUTHOR.portfolio}" target="_blank" rel="noopener">${AUTHOR.name}</a></span>
+      <span class="socials">
+        <a href="${AUTHOR.portfolio}" target="_blank" rel="noopener" aria-label="Portfolio" data-tip="Portfolio">${icon("globe")}</a>
+        <a href="${AUTHOR.github}" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub">${icon("github")}</a>
+        <a href="${AUTHOR.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn">${icon("linkedin")}</a></span>`;
+  });
+}
 const icon = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
 function hydrateIcons(root = document) { $$("i[data-icon]", root).forEach((el) => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); }); }
 
@@ -122,11 +140,24 @@ function currentTheme() {
 }
 function paintThemeButtons() { $$('[data-action="theme"]').forEach((b) => { b.innerHTML = icon(currentTheme() === "dark" ? "sun" : "moon"); b.title = "Toggle light/dark"; }); }
 document.addEventListener("click", (ev) => {
-  if (!ev.target.closest('[data-action="theme"]')) return;
+  const btn = ev.target.closest('[data-action="theme"]');
+  if (!btn) return;
   const next = currentTheme() === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("kvis_theme", next); } catch { /* ignore */ }
-  paintThemeButtons();
+  const apply = () => {
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("kvis_theme", next); } catch { /* ignore */ }
+    paintThemeButtons();
+  };
+  // reveal the new theme as a circle growing from the button that was clicked
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+  const r = btn.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(apply).ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 620, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" });
+  });
 });
 
 // ---------------------------------------------------------------- auth
@@ -214,7 +245,7 @@ function enterApp() {
   const other = role === "analyst" ? "reviewer" : "analyst";
   const canSwitch = Boolean(S.tokens[other] || S.demo.find((a) => a.role === other));
   $("#switchRole").hidden = !canSwitch;
-  $("#switchRole").innerHTML = `${icon("swap")}<span>Switch to ${other}</span>`;
+  $("#switchRole").innerHTML = `${icon("swap")}<span>Switch to ${other} view</span>`;
   hydrateIcons(); paintThemeButtons();
   if (!location.hash.startsWith("#/")) location.hash = "#/overview"; else route();
 }
@@ -259,12 +290,38 @@ async function getAnalysis(id, results = false) {
   if (!S.cache[key]) S.cache[key] = await api(`/analyses/${id}${results ? "?include=results" : ""}`);
   return S.cache[key];
 }
+// human labels for analysis runs: "Qwen2.5 7B" + "Recorded real-model run · 3 Nov, 12:05"
+const isReal = (mode) => ["replay", "local", "live"].includes(mode);
+function prettyModel(a) {
+  const id = String(a.model_id || "").replace(/^replay:/, "").replace(/^kvis-/, "");
+  if (!id || id.startsWith("stub")) return "Heuristic stub";
+  if (id === "empty") return "No recordings";
+  return id.split(/[-:]/).map((p) => /^\d+(\.\d+)?[bm]$/i.test(p) ? p.toUpperCase() : p.charAt(0).toUpperCase() + p.slice(1)).join(" ");
+}
+const MODE_DESC = { replay: "Recorded real-model run", local: "Local model run", live: "Hosted model run", stub: "Keyless stub · mechanics only" };
+const when = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "–");
 function analysisPicker() {
   if (!S.analyses?.length) return "";
-  const opts = S.analyses.map((a) => `<option value="${esc(a.analysis_id)}" ${a.analysis_id === S.analysisId ? "selected" : ""}>${esc(a.llm_mode)} · ${esc(a.model_id || "")} · ${esc(ago(a.started_at))}</option>`).join("");
-  return `<label class="row small muted" style="gap:8px">Analysis <select id="anPick" style="max-width:300px">${opts}</select></label>`;
+  const cur = S.analyses.find((a) => a.analysis_id === S.analysisId) || S.analyses[0];
+  const item = (a) => `<button class="pick-item ${a.analysis_id === cur.analysis_id ? "on" : ""}" role="option" aria-selected="${a.analysis_id === cur.analysis_id}" data-pick="${esc(a.analysis_id)}">
+      <span class="pick-dot ${isReal(a.llm_mode) ? "real" : ""}"></span>
+      <span class="pick-text"><strong>${esc(prettyModel(a))}</strong><span>${esc(MODE_DESC[a.llm_mode] || a.llm_mode)} · ${esc(when(a.started_at))}</span></span>
+      ${a.analysis_id === cur.analysis_id ? `<span class="pick-check">${icon("check")}</span>` : ""}</button>`;
+  return `<div class="picker" id="anPicker">
+    <button class="picker-btn" id="anPickBtn" aria-haspopup="listbox" aria-expanded="false">
+      <span class="pick-dot ${isReal(cur.llm_mode) ? "real" : ""}"></span>
+      <span class="pick-text"><strong>${esc(prettyModel(cur))}</strong><span>${esc(MODE_DESC[cur.llm_mode] || cur.llm_mode)} · ${esc(when(cur.started_at))}</span></span>
+      <span class="pick-chev">${icon("chevron")}</span></button>
+    <div class="picker-menu" role="listbox" hidden><div class="picker-head">Analysis run</div>${S.analyses.map(item).join("")}</div></div>`;
 }
-function bindPicker() { const p = $("#anPick"); if (p) p.onchange = () => { S.analysisId = p.value; ss.set("kvis_analysis", p.value); route(); }; }
+function bindPicker() {
+  const root = $("#anPicker"); if (!root) return;
+  const btn = $("#anPickBtn"), menu = $(".picker-menu", root);
+  const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("click", outside); };
+  const outside = (ev) => { if (!root.contains(ev.target)) close(); };
+  btn.onclick = () => { if (menu.hidden) { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); setTimeout(() => document.addEventListener("click", outside)); } else close(); };
+  $$("[data-pick]", root).forEach((b) => b.onclick = () => { close(); if (b.dataset.pick !== S.analysisId) { S.analysisId = b.dataset.pick; ss.set("kvis_analysis", S.analysisId); route(); } });
+}
 function noAnalysis() {
   setHeader("Overview", "No analysis yet");
   setView(`<div class="card empty">${icon("inbox")}<h3>No analysis has been run yet</h3>
@@ -305,7 +362,7 @@ async function viewOverview() {
   if (!S.analysisId) return noAnalysis();
   const a = await getAnalysis(S.analysisId);
   const sc = a.scores;
-  setHeader("Overview", `Snapshot of 150 archived answers · captured 31 Jul 2026`, `${analysisPicker()}${modeBadge(a.execution_mode, a.model_quality_verified)}`);
+  setHeader("Overview", `Snapshot of 150 archived answers · captured 31 Jul 2026`, analysisPicker());
   bindPicker();
   if (!sc) { setView(`<div class="card empty">${icon("info")}<h3>This analysis is still running</h3><p>Continue it from the Data page.</p></div>`); return; }
   const B = sc.by_segment.branded, U = sc.by_segment.unbranded;
@@ -388,7 +445,7 @@ async function viewResponses() {
   await loadAnalyses();
   if (!S.analysisId) return noAnalysis();
   const a = await getAnalysis(S.analysisId, true);
-  setHeader("Responses", "Every archived answer with its labels, evidence and citations", `${analysisPicker()}${modeBadge(a.execution_mode, a.model_quality_verified)}`);
+  setHeader("Responses", "Every archived answer with its labels, evidence and citations", analysisPicker());
   bindPicker();
   const st = ss.get("kvis_rfilter", { f: "all", q: "", e: "", s: "" });
   setView(`<div class="card">
@@ -538,7 +595,7 @@ function newReportModal() {
   const done = (S.analyses || []).filter((a) => a.status !== "partial");
   openModal(`<div class="modal-head"><h2>New report</h2><span class="spacer"></span><button class="icon-btn" data-close>${icon("x")}</button></div>
     <div class="modal-body"><p class="muted">The report is generated from the analysis: scores, three evidence-backed diagnostics and three prioritised remedies. You can edit the wording before submitting.</p>
-      <label class="field"><span>Analysis</span><select id="nrA">${done.map((a) => `<option value="${esc(a.analysis_id)}" ${a.analysis_id === S.analysisId ? "selected" : ""}>${esc(a.llm_mode)} · ${esc(a.model_id || "")} · ${esc(ago(a.started_at))}</option>`).join("")}</select></label></div>
+      <label class="field"><span>Analysis</span><select id="nrA">${done.map((a) => `<option value="${esc(a.analysis_id)}" ${a.analysis_id === S.analysisId ? "selected" : ""}>${esc(prettyModel(a))} — ${esc(MODE_DESC[a.llm_mode] || a.llm_mode)} — ${esc(when(a.started_at))}</option>`).join("")}</select></label></div>
     <div class="modal-foot"><button class="btn ghost" data-close>Cancel</button><button class="btn primary" id="nrGo">${icon("plus")}Create report</button></div>`);
   $("#nrGo").onclick = async () => {
     $("#nrGo").disabled = true;
@@ -777,7 +834,7 @@ async function viewActivity() {
 
 // ---------------------------------------------------------------- boot
 (async function boot() {
-  hydrateIcons(); paintThemeButtons();
+  hydrateIcons(); paintThemeButtons(); paintCredits();
   if (readLinkTokens() || S.token) {
     try { S.demo = (await api("/auth/demo", { noAuth: true })).accounts || []; } catch { S.demo = []; }
     return useToken(S.token);
