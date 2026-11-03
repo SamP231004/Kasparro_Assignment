@@ -74,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
                    "model_quality_verified": a["model_quality_verified"], "versions": a["versions"],
                    "coverage": a["counts"], "llm_usage": a["llm"],
                    "scores": {k: content["scores"][k] for k in ("scoring_version", "formula", "weights",
-                              "denominator_rule", "by_segment", "by_segment_engine", "paired_engine_inclusion",
+                              "denominator_rule", "by_segment", "by_segment_engine", "by_category", "paired_engine_inclusion",
                               "competitor_mentions_valid_responses")},
                    "diagnostics": content["diagnostics"], "remedies": content["remedies"],
                    "failures": a["failures"], "needs_review": a["needs_review"],

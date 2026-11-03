@@ -55,6 +55,8 @@ Real-model run: Qwen2.5-7B-Instruct, recorded and replayed. All **150/150** resp
 | Mixed up with another product (e.g. *Kaspr*) | 7 / 69 | 0 / 75 |
 | Visibility index (0–100) | **52.0** (bounds 47.8–55.8) | **0.0** |
 
+By prompt category, the weakest branded area is **legitimacy & trust** questions (8 of 17 negative, index 47.7); every discovery category is 0 (full table on the app's overview and in [out/analysis_output.json](out/analysis_output.json)).
+
 **The three diagnostics** (each linked to response IDs and verbatim excerpts in the app):
 
 | | Finding | Affected |
@@ -133,7 +135,7 @@ cp .env.example .env                                     # set tokens and passwo
 # 3. load data and analyse (replay = recorded real-model outputs, no model needed)
 python -m kvis.cli initdb
 python -m kvis.cli import
-python -m kvis.cli analyse --mode replay
+python -m kvis.cli analyse --mode replay      # no model download; local mode would pull qwen2.5:7b-instruct (~4.7 GB)
 
 # 4. run
 uvicorn api.index:app --port 8000          # UI http://127.0.0.1:8000 · API reference /docs.html
@@ -175,12 +177,15 @@ Environment variables, Neon, Vercel and the Colab run: **[docs/DEPLOYMENT.md](do
 | Persist inputs, results, versions, decisions | ✅ | `kvis/schema.sql` |
 | `/datasets`, `/analyses`, `PATCH /reports`, `/submit`, `/decision`, `/export`, health, API docs | ✅ | [docs/API.md](docs/API.md) · `/docs.html` |
 | Bounded timeouts, retries, calls and output; malformed or empty handling | ✅ | `kvis/llm/classifier.py`, `tests/test_llm_failures.py` |
+| Controlled fixture for failure scenarios | ✅ | [`tests/fixtures/failure_injection.json`](tests/fixtures/failure_injection.json) |
 | Live / local / replay / stub labelled on every trace; `.env.example` | ✅ | `llm_calls.mode` |
 | Untrusted text can't change authority | ✅ | Token-only identity, schema-only model output, injection guard (F5) |
 | Duplicate import handling | ✅ | `kvis/ingest.py`, `tests/test_ingest.py` |
 | Analyst / reviewer from config; wrong role, rejection, edit-after-approval | ✅ | `kvis/review.py`, `tests/test_review_flow.py` |
 | ≥ 8 hand-labelled + 2 edge cases, P/R, baseline, failure → fix → regression | ✅ | [docs/EVALUATION.md](docs/EVALUATION.md) |
-| Scores, coverage, 3 diagnostics, 3 remedies (JSON) | ✅ | [out/analysis_output.json](out/analysis_output.json) |
+| Compare engines and prompt categories with denominators | ✅ | Overview page · `by_segment_engine` and `by_category` in [out/analysis_output.json](out/analysis_output.json) |
+| Scores, coverage, 3 diagnostics, 3 remedies, active time (JSON) | ✅ | [out/analysis_output.json](out/analysis_output.json) |
+| Model config, calls, tokens, time and cost recorded | ✅ | [docs/BUILD_JOURNEY.md](docs/BUILD_JOURNEY.md#-run-measurements) · `llm_calls` table |
 | README, decision note, real-model adapter and keyless replay | ✅ | This file · [DECISION_NOTE.md](DECISION_NOTE.md) |
 
 ---

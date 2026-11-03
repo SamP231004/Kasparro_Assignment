@@ -591,6 +591,698 @@
     }
    }
   },
+  "by_category": {
+   "branded|capability_coverage": {
+    "eligible": 15,
+    "ok": 14,
+    "needs_review": 1,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 14,
+    "coverage": 0.9333,
+    "rates": {
+     "inclusion": {
+      "k": 14,
+      "n": 14,
+      "rate": 1.0,
+      "ci95": [
+       0.7847,
+       1.0
+      ]
+     },
+     "recommendation": {
+      "k": 4,
+      "n": 14,
+      "rate": 0.2857,
+      "ci95": [
+       0.1172,
+       0.5465
+      ]
+     },
+     "negative": {
+      "k": 2,
+      "n": 14,
+      "rate": 0.1429,
+      "ci95": [
+       0.0401,
+       0.3994
+      ]
+     },
+     "owned_citation": {
+      "k": 2,
+      "n": 14,
+      "rate": 0.1429,
+      "ci95": [
+       0.0401,
+       0.3994
+      ]
+     },
+     "entity_confusion": {
+      "k": 0,
+      "n": 14,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2153
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 0,
+     "n": 14,
+     "mean_position": null,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 64.29,
+     "low": 60.0,
+     "high": 66.67,
+     "reason": null
+    }
+   },
+   "branded|comparison_vs_named_competitor": {
+    "eligible": 18,
+    "ok": 15,
+    "needs_review": 3,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 15,
+    "coverage": 0.8333,
+    "rates": {
+     "inclusion": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci95": [
+       0.7961,
+       1.0
+      ]
+     },
+     "recommendation": {
+      "k": 3,
+      "n": 15,
+      "rate": 0.2,
+      "ci95": [
+       0.0705,
+       0.4519
+      ]
+     },
+     "negative": {
+      "k": 3,
+      "n": 15,
+      "rate": 0.2,
+      "ci95": [
+       0.0705,
+       0.4519
+      ]
+     },
+     "owned_citation": {
+      "k": 4,
+      "n": 15,
+      "rate": 0.2667,
+      "ci95": [
+       0.109,
+       0.5195
+      ]
+     },
+     "entity_confusion": {
+      "k": 0,
+      "n": 15,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2039
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 6,
+     "n": 15,
+     "mean_position": 1.67,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 61.67,
+     "low": 51.39,
+     "high": 68.06,
+     "reason": null
+    }
+   },
+   "branded|legitimacy_trust": {
+    "eligible": 18,
+    "ok": 17,
+    "needs_review": 1,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 17,
+    "coverage": 0.9444,
+    "rates": {
+     "inclusion": {
+      "k": 17,
+      "n": 17,
+      "rate": 1.0,
+      "ci95": [
+       0.8157,
+       1.0
+      ]
+     },
+     "recommendation": {
+      "k": 0,
+      "n": 17,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1843
+      ]
+     },
+     "negative": {
+      "k": 8,
+      "n": 17,
+      "rate": 0.4706,
+      "ci95": [
+       0.2616,
+       0.6904
+      ]
+     },
+     "owned_citation": {
+      "k": 5,
+      "n": 17,
+      "rate": 0.2941,
+      "ci95": [
+       0.1328,
+       0.5313
+      ]
+     },
+     "entity_confusion": {
+      "k": 1,
+      "n": 17,
+      "rate": 0.0588,
+      "ci95": [
+       0.0105,
+       0.2698
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 0,
+     "n": 17,
+     "mean_position": null,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 47.65,
+     "low": 45.0,
+     "high": 50.56,
+     "reason": null
+    }
+   },
+   "branded|onboarding_availability": {
+    "eligible": 9,
+    "ok": 8,
+    "needs_review": 1,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 8,
+    "coverage": 0.8889,
+    "rates": {
+     "inclusion": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+       0.6756,
+       1.0
+      ]
+     },
+     "recommendation": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.3244
+      ]
+     },
+     "negative": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.3244
+      ]
+     },
+     "owned_citation": {
+      "k": 2,
+      "n": 8,
+      "rate": 0.25,
+      "ci95": [
+       0.0715,
+       0.5907
+      ]
+     },
+     "entity_confusion": {
+      "k": 2,
+      "n": 8,
+      "rate": 0.25,
+      "ci95": [
+       0.0715,
+       0.5907
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 0,
+     "n": 8,
+     "mean_position": null,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 43.75,
+     "low": 38.89,
+     "high": 50.0,
+     "reason": null
+    }
+   },
+   "branded|pricing_terms_risk": {
+    "eligible": 15,
+    "ok": 15,
+    "needs_review": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 15,
+    "coverage": 1.0,
+    "rates": {
+     "inclusion": {
+      "k": 13,
+      "n": 15,
+      "rate": 0.8667,
+      "ci95": [
+       0.6212,
+       0.9626
+      ]
+     },
+     "recommendation": {
+      "k": 0,
+      "n": 15,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2039
+      ]
+     },
+     "negative": {
+      "k": 1,
+      "n": 15,
+      "rate": 0.0667,
+      "ci95": [
+       0.0119,
+       0.2982
+      ]
+     },
+     "owned_citation": {
+      "k": 1,
+      "n": 15,
+      "rate": 0.0667,
+      "ci95": [
+       0.0119,
+       0.2982
+      ]
+     },
+     "entity_confusion": {
+      "k": 4,
+      "n": 15,
+      "rate": 0.2667,
+      "ci95": [
+       0.109,
+       0.5195
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 0,
+     "n": 15,
+     "mean_position": null,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 40.0,
+     "low": 40.0,
+     "high": 40.0,
+     "reason": null
+    }
+   },
+   "unbranded|buying_criteria_cost": {
+    "eligible": 21,
+    "ok": 21,
+    "needs_review": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 21,
+    "coverage": 1.0,
+    "rates": {
+     "inclusion": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     },
+     "recommendation": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     },
+     "negative": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     },
+     "owned_citation": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     },
+     "entity_confusion": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 0,
+     "n": 21,
+     "mean_position": null,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "reason": null
+    }
+   },
+   "unbranded|category_skepticism": {
+    "eligible": 15,
+    "ok": 15,
+    "needs_review": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 15,
+    "coverage": 1.0,
+    "rates": {
+     "inclusion": {
+      "k": 0,
+      "n": 15,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2039
+      ]
+     },
+     "recommendation": {
+      "k": 0,
+      "n": 15,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2039
+      ]
+     },
+     "negative": {
+      "k": 0,
+      "n": 15,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2039
+      ]
+     },
+     "owned_citation": {
+      "k": 0,
+      "n": 15,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2039
+      ]
+     },
+     "entity_confusion": {
+      "k": 0,
+      "n": 15,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2039
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 0,
+     "n": 15,
+     "mean_position": null,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "reason": null
+    }
+   },
+   "unbranded|onboarding_speed": {
+    "eligible": 9,
+    "ok": 9,
+    "needs_review": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 9,
+    "coverage": 1.0,
+    "rates": {
+     "inclusion": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     },
+     "recommendation": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     },
+     "negative": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     },
+     "owned_citation": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     },
+     "entity_confusion": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 0,
+     "n": 9,
+     "mean_position": null,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "reason": null
+    }
+   },
+   "unbranded|strategy_howto": {
+    "eligible": 9,
+    "ok": 9,
+    "needs_review": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 9,
+    "coverage": 1.0,
+    "rates": {
+     "inclusion": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     },
+     "recommendation": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     },
+     "negative": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     },
+     "owned_citation": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     },
+     "entity_confusion": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.2992
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 0,
+     "n": 9,
+     "mean_position": null,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "reason": null
+    }
+   },
+   "unbranded|tool_discovery": {
+    "eligible": 21,
+    "ok": 21,
+    "needs_review": 0,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "valid": 21,
+    "coverage": 1.0,
+    "rates": {
+     "inclusion": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     },
+     "recommendation": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     },
+     "negative": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     },
+     "owned_citation": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     },
+     "entity_confusion": {
+      "k": 0,
+      "n": 21,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.1546
+      ]
+     }
+    },
+    "position": {
+     "listed_k": 0,
+     "n": 21,
+     "mean_position": null,
+     "note": "only explicit lists/tables naming >=2 products; prose mentions have no rank"
+    },
+    "visibility_index": {
+     "point": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "reason": null
+    }
+   }
+  },
   "paired_engine_inclusion": {
    "branded": [
     {

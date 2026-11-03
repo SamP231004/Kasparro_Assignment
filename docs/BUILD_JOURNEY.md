@@ -97,6 +97,17 @@ There was no local GPU and no approved hosted key, and the brief says not to buy
 The Colab terminal didn't work well in the browser, so progress was checked from notebook cells, and the long jobs were
 moved to `nohup … &` background processes after a page reload.
 
+### 📏 Run measurements
+
+| Measure | Value |
+|---|---|
+| Model / config | `kvis-qwen2.5-7b` (Qwen2.5-7B-Instruct, Ollama), temperature 0, context 8,192, JSON mode |
+| Hardware | Google Colab, Tesla T4 (15 GB) |
+| Model calls | 76 (75 responses + 1 re-record after the F3 fix); the other 75 responses needed no model call |
+| Tokens | 147,372 input · 11,103 output (from the recorded outputs) |
+| Time | About 10 minutes for the 75-response analysis; one observed call took 7.1 s |
+| Cost | $0 (free Colab GPU, open-weights model) |
+
 ### What the real model exposed
 
 The first analysis gave **142 ok · 7 needs review · 1 failed**. Every non-ok row was explained:

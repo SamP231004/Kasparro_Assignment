@@ -1,24 +1,32 @@
 """Model timeout, empty and malformed output, replay miss, unavailable mode: failures stay visible."""
+import json
+from pathlib import Path
+
 import httpx
 import pytest
 
-from conftest import ANALYST, finished_analysis, import_pack, rid
+from conftest import ANALYST, finished_analysis, import_pack
 from kvis.llm.base import LlmError, LlmRequest
 from kvis.llm.classifier import _parse
 from kvis.llm.ollama import OllamaAdapter
 
 
+FIXTURE = json.loads((Path(__file__).parent / "fixtures" / "failure_injection.json").read_text(encoding="utf-8"))
+SHORT = {"transient_timeout": "transient", "permanent_timeout": "permanent", "empty": "empty",
+         "malformed": "malformed", "schema_violation": "schema"}
+
+
 @pytest.fixture
 def ids(pack):
-    # branded responses (they need the model step); the rest of the dataset is "not_selected"
-    return {"transient": rid(pack, "chatgpt", 3), "permanent": rid(pack, "aimode", 11),
-            "empty": rid(pack, "gemini", 5), "malformed": rid(pack, "chatgpt", 17),
-            "schema": rid(pack, "aimode", 16), "normal": rid(pack, "chatgpt", 13)}
+    # branded responses from the controlled fixture (they need the model step); the rest are "not_selected"
+    out = {SHORT[scenario]: response_id for response_id, scenario in FIXTURE["by_response_id"].items()}
+    out["normal"] = FIXTURE["control_response_id"]
+    assert set(out.values()) <= {r["response_id"] for r in pack["responses"]}
+    return out
 
 
 def test_failure_scenarios_are_bounded_and_visible(make_client, ids):
-    c = make_client({ids["transient"]: "transient_timeout", ids["permanent"]: "permanent_timeout",
-                     ids["empty"]: "empty", ids["malformed"]: "malformed", ids["schema"]: "schema_violation"})
+    c = make_client(FIXTURE["by_response_id"])
     ds = import_pack(c)
     a = finished_analysis(c, ds, response_ids=list(ids.values()))
     res = {r["response_id"]: r for r in c.get(f"/analyses/{a['analysis_id']}?include=results",

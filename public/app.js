@@ -430,6 +430,15 @@ async function viewOverview() {
         <th class="n">Included</th><th class="n">Recommended</th><th class="n">Negative</th><th class="n">Confused</th><th class="n">Index</th></tr></thead>
         <tbody>${segRows.join("")}</tbody></table></div>
       <div class="card-pad small faint" style="border-top:1px solid var(--line)">${esc(sc.formula)}. ${esc(sc.denominator_rule)}.</div></div>
+
+    <div class="card section"><div class="card-head"><div><h2>By prompt category</h2><p class="muted">All engines · categories assigned from the question text (${esc(a.versions.categories)})</p></div></div>
+      <div class="table-wrap"><table class="t"><thead><tr><th>Category</th><th class="n">Prompts × engines</th><th class="n">Valid</th><th class="n">Needs review</th>
+        <th class="n">Included</th><th class="n">Recommended</th><th class="n">Negative</th><th class="n">Confused</th><th class="n">Index</th></tr></thead>
+        <tbody>${["branded", "unbranded"].map((seg) => `<tr class="group"><td colspan="9">${seg === "branded" ? "Prompts that name Kasparro" : "Discovery prompts"}</td></tr>` +
+          Object.entries(sc.by_category).filter(([k]) => k.startsWith(seg + "|")).map(([k, m]) => `<tr><td>${esc(fmtCat(k))}</td>
+            <td class="n">${m.eligible}</td><td class="n">${m.valid}</td><td class="n">${m.needs_review}</td><td class="n">${rateText(m.rates.inclusion)}</td>
+            <td class="n">${rateText(m.rates.recommendation)}</td><td class="n">${rateText(m.rates.negative)}</td><td class="n">${rateText(m.rates.entity_confusion)}</td>
+            <td class="n">${fmtIdx(m.visibility_index.point)}</td></tr>`).join("")).join("")}</tbody></table></div></div>
   `);
   hydrateIcons($("#view")); animateBars();
 }

@@ -19,7 +19,7 @@
 - *Rejected:* a pure-LLM classifier (unverifiable), background workers (not on Vercel), stale stored as a state (computed instead).
 
 ### 🤖 Real-model run
-- **Model:** Qwen2.5-7B-Instruct via Ollama on a **free Colab T4** (no local GPU, no paid credits). 76 calls, recorded to `replay/` and replayed into Neon with the current guards.
+- **Model:** Qwen2.5-7B-Instruct via Ollama on a **free Colab T4** (no local GPU, no paid credits), temperature 0, 8k context. 76 calls · 147k input / 11k output tokens · about 10 min · $0. Recorded to `replay/` and replayed into Neon with the current guards.
 - **Coverage:** 150/150 accounted for: **144 ok · 6 needs review · 0 failed**.
 - **Test split vs regex baseline:** negative F1 **1.0** vs 0.67; entity confusion **0.67** vs 0.0; mention 1.0 for both.
 
@@ -41,7 +41,8 @@
 - **Small evidence base:** one capture per prompt and engine; one model run, which wasn't fully repeatable (G05); a 9-case test split with draft gold labels; a 7B model.
 - **So:** diagnosis D3 and the semantic labels are indicative. Mentions, inclusion, citations and positions are deterministic.
 
-### ✂️ Deliberate omissions
+### ✂️ Unfinished work and deliberate omissions
+- **Unfinished:** none of the required items. Everything below is a deliberate scope cut, not a broken feature.
 - Opening cited pages; repeated runs.
 - Approval expiry (proposed: expire when the rules or scoring version changes) and concurrent-edit locking (proposed: `If-Match` on the content hash).
 - Crash recovery of `pending` rows; pytest against Neon (the Neon path *was* exercised by the CLI and the HTTP demo).
