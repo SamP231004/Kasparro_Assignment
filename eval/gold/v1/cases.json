@@ -1,8 +1,8 @@
 {
   "gold_version": "gold_v1",
   "labelled_at": "2026-11-03",
-  "labeller": "Draft labels prepared with an AI coding assistant (Claude Code) from the archived answer text; MUST be checked and signed off by the candidate before submission (set reviewed_by).",
-  "reviewed_by": null,
+  "labeller": "Draft labels prepared with an AI coding assistant (Claude Code) from the archived answer text; reviewed and signed off by Samarth Patel.",
+  "reviewed_by": "Samarth Patel",
   "label_definitions": "Same as kvis/prompts/classify_v1.txt. Labels may overlap. recommended = presented as suitable for the ASKER'S need; conditional praise for another segment is not a recommendation.",
   "selection": "Chosen before tuning the classifier prompt or stub heuristics. 12 real responses spanning all three engines, branded and unbranded prompts and 8 categories, covering: absent with competitor lists, passing mention, legitimacy description, competitor preferred, explicit ranked list, owned citations, lookalike-entity substitution, correct disambiguation, low engine knowledge. Dev split (5) may be inspected while tuning; test split (7 real + 2 synthetic) is only scored.",
   "cases": [

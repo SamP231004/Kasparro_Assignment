@@ -130,12 +130,12 @@ I built this with **Claude Code** as a coding assistant. Here's how it was used 
 | Area | Assistant's role | How it was verified |
 |---|---|---|
 | Code, tests, eval harness, UI, docs | Drafted and iterated | 49 tests pass; the eval runs in one command; the HTTP demo passes locally and against Neon; Playwright screenshots reviewed |
-| Gold labels | Drafted from the archived answer text | **Must be checked by me** before submission (`reviewed_by` in the gold file) |
+| Gold labels | Drafted from the archived answer text | Reviewed and signed off by me (`reviewed_by: Samarth Patel` in the gold file) |
 | Semantic labels in the results | **Not** the assistant: produced by Qwen2.5-7B on Colab | Recorded outputs in `replay/` |
 
 ## ⏱️ Active time
 
-_To be filled in by the author._
+**3 h 15 min** (10:00 AM – 1:15 PM).
 
 ## 💡 Lessons learned
 

@@ -712,7 +712,7 @@
    "kind": "loss",
    "affected": 75,
    "title": "Kasparro is missing from unbranded discovery answers",
-   "pattern": "Kasparro is named in 0/75 (0%) valid answers to prompts that do not name it (by engine: {'aimode': '0/25 (0%)', 'chatgpt': '0/25 (0%)', 'gemini': '0/25 (0%)'}). Most-named alternatives in the same answers: {'Semrush': 20, 'Peec AI': 18, 'Profound': 17, 'Otterly.AI': 15, 'Ahrefs': 13, 'SE Ranking': 6}.",
+   "pattern": "Kasparro is named in 0/75 (0%) valid answers to prompts that do not name it (by engine: Google AI Mode 0/25 (0%), ChatGPT 0/25 (0%), Gemini 0/25 (0%)). Most-named alternatives in the same answers: Semrush 20, Peec AI 18, Profound 17, Otterly.AI 15, Ahrefs 13, SE Ranking 6.",
    "hypothesis": "Answers to category questions draw on third-party comparison content; a brand with little independent coverage is less likely to be retrieved. Not established by this data.",
    "test": "Rank the domains cited by unbranded answers and check whether any page on them mentions Kasparro; repeat the 25 unbranded prompts on several days to separate noise from absence.",
    "evidence": [
@@ -763,7 +763,7 @@
    "kind": "loss",
    "affected": 38,
    "title": "Sources engines cite about Kasparro are job listings, not independent reviews",
-   "pattern": "Citation occurrences pointing at Kasparro pages by domain: {'bebee.com': 43, 'getmereferred.com': 32, 'in.linkedin.com': 24, 'www.linkedin.com': 21, 'kasparro.com': 21, 'www.iimjobs.com': 20, 'v0.app': 14, 'www.scamadviser.com': 5}; 21 are kasparro.com itself. No review, comparison or case-study domain appears among them (source support not inspected).",
+   "pattern": "Citation occurrences pointing at Kasparro pages by domain: bebee.com 43, getmereferred.com 32, in.linkedin.com 24, www.linkedin.com 21, kasparro.com 21, www.iimjobs.com 20, v0.app 14, www.scamadviser.com 5; 21 are kasparro.com itself. No review, comparison or case-study domain appears among them (source support not inspected).",
    "hypothesis": "Engines fall back to job ads and the homepage because little else about Kasparro is indexed.",
    "test": "Open each cited third-party page (record inspected_at) and classify it; repeat after new coverage.",
    "evidence": [
@@ -814,7 +814,7 @@
    "kind": "loss",
    "affected": 14,
    "title": "Branded answers carry unfavourable characterisations",
-   "pattern": "14/69 (20%) valid branded answers characterise Kasparro negatively (types: {'capability_gap': 7, 'trust_or_evidence_doubt': 10, 'competitor_preferred': 2}; categories: {'legitimacy_trust': 8, 'comparison_vs_named_competitor': 3, 'capability_coverage': 2, 'pricing_terms_risk': 1}).",
+   "pattern": "14/69 (20%) valid branded answers characterise Kasparro negatively (types: trust or evidence doubt 10, capability gap 7, competitor preferred 2; categories: legitimacy trust 8, comparison vs named competitor 3, capability coverage 2, pricing terms risk 1).",
    "hypothesis": "Some criticism may be accurate: Kasparro's own site centres on D2C/commerce while several prompts ask about B2B SaaS. Other criticism reflects the absence of independent reviews.",
    "test": "Split negatives by type; compare capability_gap claims with Kasparro's dated public pages and trust_or_evidence_doubt claims with whether independent reviews exist.",
    "evidence": [
@@ -976,7 +976,7 @@
     "kind": "loss",
     "affected": 7,
     "title": "Engines substitute a different product for Kasparro",
-    "pattern": "7 of 69 valid branded answers describe another product as if it were Kasparro (by engine: {'gemini': 2, 'chatgpt': 4, 'aimode': 1}). Lookalike-domain citations: {'help.kaspr.io': 32, 'www.kaspr.io': 20, 'getkasper.ai': 7, 'support.kaspersky.com': 2, 'usa.kaspersky.com': 2, 'kasparco.com': 1}.",
+    "pattern": "7 of 69 valid branded answers describe another product as if it were Kasparro (by engine: Gemini 2, ChatGPT 4, Google AI Mode 1). Lookalike-domain citations: help.kaspr.io 32, www.kaspr.io 20, getkasper.ai 7, support.kaspersky.com 2, usa.kaspersky.com 2, kasparco.com 1.",
     "hypothesis": "Name similarity to established products (e.g. Kaspr) plus thin entity signals. The archived homepage schema (reference/brand_snapshot.json) has no sameAs links.",
     "test": "Compare confusion rate per engine on the 25 branded prompts across repeated captures.",
     "evidence": [
@@ -1115,5 +1115,5 @@
   ]
  },
  "caveat": "Snapshot of one historical run captured 31 Jul 2026 (India, English, via DataForSEO): one answer per prompt and engine. It does not establish a persistent ranking or prove a fix.",
- "active_time_hours": null
+ "active_time_hours": 3.25
 }

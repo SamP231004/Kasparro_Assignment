@@ -2,7 +2,7 @@
 
 - Generated: 2026-11-03T06:19:57+00:00
 - Execution mode: **local** (model `kvis-qwen2.5-7b`); model-quality results: **VERIFIED (real model)**
-- Gold set: `gold_v1` (eval/gold/v1/cases.json); reviewed_by: NOT YET SIGNED OFF
+- Gold set: `gold_v1` (eval/gold/v1/cases.json); reviewed_by: Samarth Patel (signed off after this run)
 - Rules: `rules_v2`. Grader: deterministic (eval/grader.py); no model grades model output.
 
 ## dev split (5 cases: G01, G02, G03, G04, G05)
@@ -104,7 +104,7 @@ Hand-computed score cases live in `tests/test_scoring.py`.
 ## Limits
 
 - 12 real + 2 synthetic cases; the test split has 9 cases, so one error moves a metric a lot. No confidence intervals on P/R.
-- One labeller; the draft labels were prepared with an AI assistant and need the candidate's sign-off (`reviewed_by`).
+- One labeller; the draft labels were prepared with an AI assistant and signed off by Samarth Patel (`reviewed_by`).
 - In stub mode the 'pipeline' is a heuristic stand-in; its numbers say nothing about a real model.
 - Evidence support checks that a quote exists and overlaps the gold span or sentence. It does not judge whether the quote *means* what the label says, and nothing here opens cited web pages.
 - One capture per prompt and engine: no repeated-run variability study.

@@ -49,10 +49,9 @@
 ### ❓ Questions before release
 1. Is B2B SaaS in Kasparro's scope? This decides whether "primarily retail/CPG" is accurate or a misrepresentation.
 2. Which third-party profiles does Kasparro control (for `sameAs`)?
-3. Who signs off the gold labels?
-4. Should demo login stay enabled after the review?
+3. Should demo login stay enabled after the review?
 
 ### 🤝 AI assistance
-I used Claude Code for code, tests, evaluation, UI and docs, and for drafting the gold labels. Everything was run and checked: **49 tests pass**, the evaluation runs in one command, the HTTP demo passes against Neon, and the UI was reviewed through screenshots. The semantic labels come from Qwen, not the assistant. The gold labels need my sign-off.
+I used Claude Code for code, tests, evaluation, UI and docs, and for drafting the gold labels. Everything was run and checked: **49 tests pass**, the evaluation runs in one command, the HTTP demo passes against Neon, and the UI was reviewed through screenshots. The semantic labels come from Qwen, not the assistant. I reviewed and signed off the gold labels.
 
-**⏱️ Active time:** ____ h
+**⏱️ Active time:** 3 h 15 min (10:00 AM – 1:15 PM)

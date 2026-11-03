@@ -34,8 +34,8 @@ The runner uses its own temporary SQLite database under `eval/out/`, never the a
 | 🧪 S2 (synthetic) | Negated recommendation ("I would not recommend Kasparro") plus a correctly disambiguated lookalike |
 
 Every case stores the expected labels, negative types, competitors, position, owned-citation count and **verbatim evidence
-quotes** (checked to exist in the answer before grading). The labels were drafted with an AI assistant and must be signed off by
-the author (`reviewed_by`).
+quotes** (checked to exist in the answer before grading). The labels were drafted with an AI assistant and reviewed and signed off by
+Samarth Patel (`reviewed_by`).
 
 ---
 
@@ -96,7 +96,7 @@ Roles, approvals and export were never at risk in F5: they come only from server
 ## ⚠️ Limits
 
 - **Small sample:** 9 test cases, so one error moves a metric a lot. No confidence intervals on precision or recall.
-- **One labeller:** the drafts need the author's sign-off, and there's no inter-rater agreement.
+- **One labeller:** a single reviewer signed off the labels, so there's no inter-rater agreement.
 - **One model run:** the model wasn't fully repeatable (G05 got different labels in the analysis and in the eval), and variability isn't measured.
 - **What the evidence check can't do:** it checks that a quote exists and overlaps the gold span or sentence, not that it *means* what the label says. No cited web page was opened.
 - **Not re-run after F5:** the Colab eval wasn't repeated after the F5 fix; that fix is verified by its unit test.
