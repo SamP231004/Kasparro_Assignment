@@ -24,6 +24,17 @@
 </nav>
 
 <main>
+  <div id="signin" class="card banner-signin" hidden>
+    <h2>Sign in to start</h2>
+    <p>Paste a token into the box at the top-right and click <b>Use token</b>. Tokens are set by the server
+       (<code>ANALYST_TOKEN</code> / <code>REVIEWER_TOKEN</code>); your role comes only from the token.</p>
+    <ol>
+      <li><b>Analyst</b>: import data, run analyses, create and edit reports, submit, export.</li>
+      <li><b>Reviewer</b>: approve or reject a submitted report version with a comment.</li>
+    </ol>
+    <p class="muted">Typical flow: Analysis tab → open the <code>replay</code> analysis → <i>Create report</i> →
+       Report tab → <i>Submit</i> → switch to the reviewer token → <i>Approve</i> → switch back → <i>Export latest</i>.</p>
+  </div>
   <section id="tab-data" class="tab active">
     <div class="card">
       <h2>Health</h2>

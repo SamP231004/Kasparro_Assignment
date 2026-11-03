@@ -68,5 +68,7 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: now
 .actions input { flex: 1 1 200px; }
 .edit { margin-top: 12px; }
 .edit summary { cursor: pointer; color: var(--accent); }
+.banner-signin { border-color: var(--accent); }
+.banner-signin ol { margin: 6px 0; padding-left: 20px; }
 .banner { padding: 8px 10px; border-radius: 6px; background: var(--pill); margin: 6px 0; font-size: 13px; }
 @media (max-width: 600px) { .auth input { width: 100%; } .actions .sep { display: none; } }

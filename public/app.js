@@ -30,16 +30,17 @@ $("auth").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   TOKEN = $("token").value.trim();
   try { sessionStorage.setItem("kvis_token", TOKEN); } catch { /* ignore */ }
-  await whoami(); refreshAll();
+  await whoami(); refreshAll(); loadAnalyses(); loadReports();
 });
 async function whoami() {
-  try { const me = await api("/me"); $("who").textContent = `${me.actor} · ${me.role}`; }
-  catch { $("who").textContent = TOKEN ? "invalid token" : "not signed in"; }
+  try { const me = await api("/me"); $("who").textContent = `${me.actor} · ${me.role}`; $("signin").hidden = true; return true; }
+  catch { $("who").textContent = TOKEN ? "invalid token" : "not signed in"; $("signin").hidden = false; return false; }
 }
 
 // ---------- data
 async function loadHealth() { try { show("health", await api("/health")); } catch (e) { showErr("health", e); } }
 async function loadDatasets() {
+  if (!TOKEN) { $("datasets").innerHTML = "<p class='muted'>Sign in to see datasets.</p>"; return; }
   try {
     const ds = await api("/datasets");
     $("datasets").innerHTML = ds.length ? table(["dataset_id", "run_id", "source", "imported_by", "imported_at"], ds) : "<p class='muted'>none yet</p>";
